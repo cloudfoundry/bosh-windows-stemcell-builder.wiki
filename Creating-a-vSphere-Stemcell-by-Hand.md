@@ -1,5 +1,3 @@
-# Creating a vSphere Stemcell by Hand
-
 ## Introduction
 
 In order to create a vSphere stemcell by hand, you must first begin with an ISO or other VM image.
