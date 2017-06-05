@@ -159,7 +159,7 @@ rake package:psmodules
 - **Optional** If you would like to apply the recommended ingress and service configuration:
     - Run the following powershell command `Protect-CFCell`
     
-**Note:** To make sure you have the proper .NET Framework version(s) installed, follow [this guide](manual-stemcell-dotnet-version-guide.md)
+**Note:** To make sure you have the proper .NET Framework version(s) installed, follow [this guide](manual-stemcell-dotnet-version-guide)
 
 ## Step 5: Download & Install BOSH Agent
 
