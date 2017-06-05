@@ -1,3 +1,3 @@
 [BOSH Windows Getting Started Guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/BOSH-Windows-Getting-Started-Guide)
 
-[Creating a vSphere Stemcell by Hand](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Build-a-Manual-vSphere-Stemcell)
+[Creating a vSphere Stemcell by Hand](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-vSphere-Stemcell-by-Hand)
