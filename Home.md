@@ -2,4 +2,6 @@
 
 [Creating a vSphere Stemcell by Hand](Creating-a-vSphere-Stemcell-by-Hand)
 
-[Creating a Windows 2016 vSphere Stemcell by Hand](Creating-a-Windows-2016-vSphere-Stemcell-by-Hand)
+[Creating a Windows 2016 vSphere Stemcell by Hand](Creating-a-Windows-2016-vSphere-Stemcell-by-Hand)[Create Manual OpenStack Stemcells](Create-Manual-OpenStack-Stemcells)
+
+
