@@ -9,4 +9,4 @@ In order to use the Azure light stemcell, you must first accept the correspondin
 1. Under "Choose the subscriptions", click `Enable` for each subscription with which you would like to use the stemcell 
 1. Click `Save`
 
-![Azure Marketplace](azure-marketplace.png)
+![Azure Marketplace](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/blob/master/azure-marketplace.png)
