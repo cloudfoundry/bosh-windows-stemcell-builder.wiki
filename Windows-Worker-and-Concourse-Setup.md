@@ -28,7 +28,8 @@ Instructions for setting up a Windows worker for building vSphere stemcells and 
 
 #### Installers
 1. **Golang:** use defaults
-2. **Ruby:** in the Installation Destination and Optional Tasks section (immediately after license agreement) select: "Add Ruby executables to your PATH" and "Associate .rb and .rbw files with Ruby installation".
+2. **Ruby:** in the Installation Destination and Optional Tasks section (immediately after license agreement) select: "Add Ruby executables to your PATH" and "Associate .rb and .rbw files with Ruby installation".* 
+     * Install [bundler](https://rubygems.org/gems/bundler/) `gem install bundler`
 3. **VMware Workstation:** use defaults, you can select the "Enhanced Keyboard Driver" if desired.
      * If VT-x (Intel hardware virtualization) pass-through is not enabled you may get an error during the install or when trying to run Workstation.  Instructions are available in the Host machine requirements section.
 4. Add ovftool to the System path using the below PowerShell script:
