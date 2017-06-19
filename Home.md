@@ -6,8 +6,5 @@
 
 [Create Manual OpenStack Stemcells](Create-Manual-OpenStack-Stemcells)
 
-[Stemcell Builder With Concourse](Stemcell-Builder-With-Concourse)
-
-
-
+[Windows Worker and Concourse Setup](Windows-Worker-and-Concourse-Setup.md)
 
