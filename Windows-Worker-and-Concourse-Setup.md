@@ -73,6 +73,8 @@ The initial VM that will be used by the build process needs to be created by han
     * **Note:**
         1. Follow only the steps listed in: 'Step 1: Create base VM for stemcell'
         1. Name the VM `vmx-1` and note where it is saved
+1. Turn on **WinRM** in the base VM: 
+    * Load the code found [here](https://raw.githubusercontent.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/master/bosh-psmodules/modules/BOSH.WinRM/BOSH.WinRM.psm1) in PowerShell and run `Enable-WinRM` 
 2. When done shutdown the VM.
 3. Find the directory where the VM is saved
     * The default location is `%USERPROFILE%\Documents\Virtual Machines`
