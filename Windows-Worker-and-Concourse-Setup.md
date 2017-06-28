@@ -13,7 +13,8 @@ Instructions for setting up a Windows worker for building vSphere stemcells and 
     * **VMware Fusion:** Settings => Processors & Memory => Advanced options => Enable hypervisor applications in this virual machine
     * **VMware Workstation:** Virtual Machine Settings => Processors => Virtualize Intel VT-x/EPT or AMD-V/RVI
 
-## Software Requirements
+## Software Requirements 
+Run [stemcell_builder_setup.ps1](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/tree/master/scripts/setup/stemcell_builder_setup.ps1) to skip this section.
 1. [Golang (latest)](https://golang.org/dl/)
 1. [Ruby 2.3.X](https://dl.bintray.com/oneclick/rubyinstaller/rubyinstaller-2.3.3-x64.exe)
 1. [tar.exe](https://greenhouse.ci.cf-app.com/teams/main/pipelines/tar/resources/s3-bucket)
@@ -25,8 +26,8 @@ Instructions for setting up a Windows worker for building vSphere stemcells and 
 1. [WinSW v2.x.x](https://github.com/kohsuke/winsw): [Download](http://repo.jenkins-ci.org/releases/com/sun/winsw/winsw/2.1.0/)
 
 ## Installation
-
-#### Installers
+Run [stemcell_builder_setup.ps1](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/tree/master/scripts/setup/stemcell_builder_setup.ps1) to skip this section.
+#### Installers 
 1. **Golang:** use defaults
 2. **Ruby:** in the Installation Destination and Optional Tasks section (immediately after license agreement) select: "Add Ruby executables to your PATH" and "Associate .rb and .rbw files with Ruby installation".
      * Install [bundler](https://rubygems.org/gems/bundler/):
