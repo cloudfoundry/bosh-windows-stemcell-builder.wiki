@@ -14,22 +14,16 @@ Every release of this repo includes a file `updates.txt` that lists the currentl
 
 You will need:
 
-* [ovftool](https://www.vmware.com/support/developer/ovf/) (only required for Workstation and Fusion). Please make sure `ovftool` command is available from your command line.
+* [ovftool](https://www.vmware.com/support/developer/ovf/) (only required for Workstation and Fusion). Please make sure `ovftool` command is available from your command line path.
   It is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [Windows ISO](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2) (evaluation. you can also use a custom base image)
-* [Golang](https://golang.org/dl/) Latest 1.8.x compiler
-* [Ruby](https://www.ruby-lang.org/en/downloads/) Latest 2.3.x version
 * VMware Workstation, or VMware Fusion, or access to a vSphere account
-* [git](https://git-scm.com/downloads)
-* [tar.exe](https://greenhouse.ci.cf-app.com/teams/main/pipelines/tar/resources/s3-bucket) If on Windows
 * [VMware Tools](https://packages.vmware.com/tools/esx/6.0latest/windows/x64/VMware-tools-10.0.9-3917699-x86_64.exe)
+* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
 
 ## Step 1: Create base VM for stemcell
 
 NOTE: These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
-
-Make sure that your image **has `Hardware Compatibility` set to version 9**, and that it has VMware tools
-installed.
 
 ### For VMware Fusion:
 
@@ -38,25 +32,15 @@ installed.
 1. Choose Operating System: Microsoft Windows => Windows Server 2012
 1. Choose a Virtual Disk: Create a new virtual disk (default settings are fine)
 1. Select `Customize Settings`. Save the VM before continuing (any name will do)
-1. A "Settings" window will pop up for your new VM. In the settings window, do the following:
-  - Removable Devices =>
-    - Camera =>
-      - Remove device (incompatible with Hardware Version 9)
-    - CD/DVD =>
-      - Check the box 'Connect CD/DVD Drive'
-      - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base iso
-      - Advanced Options => Bus type => SCSI (required for HW version 9)
-  - Other => Compatibility => Advanced Options: Select "Use Hardware Version" number 9 and click apply
-  - System Settings => Processor & Memory => Increase if desired (the defaults are fine, but a little slow).
+1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
+  - Check the box 'Connect CD/DVD Drive'
+  - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base iso
+1. Click the hard drive settings
+  - Click "Advanced options"
+  - Uncheck the box "Split into multiple files" and hit apply changes
 1. Start VM - Go through Windows installation process if you need to with your ISO (recommend select "Windows Server 2012 Standard with a GUI" if going through installation)
 1. Install VMware Tools (in Fusion, you can do this easily from the menu bar with "Virtual Machine" => "Install VMWare Tools", then following install instructions. Restart the VM as required to finish the install.
-1. Shutdown the VM
-1. Removable Devices => CD/DVD =>
-  - Select 'Autodetect' (i.e. remove install ISO)
-  - Unselect 'Connect CD/DVD Drive'
-  - Click 'Advanced Options', and switch 'Bus type' to 'IDE'
-1. Turn on and turn off the VM (required to apply changes to CD/DVD)
-1. Ensure Hardware Compatibility is version 9
+
 
 ### For VMware Workstation:
 
@@ -82,16 +66,8 @@ installed.
   - Select server with GUI
   - Select custom installation
   - Follow along the installation process, and add select a password for Administrator user
-- After the VM has started successfully, right-click the machine name in Workstation and Install VMware Tools
-- Shut down the VM
-- Remove the ISO file from the CD/DVD drive
-  - Select the settings for the VM
-  - CD/DVD Remove
-  - Add CD/DVD Drive
-  - Select "Use Physical drive" and Auto Detect
-  - Unselect "Connect at power on"
-  - Click Ok
-- Start the new VM
+- After the VM has started successfully, right-click the machine name in Workstation and Install VMware Tools. Restart the VM as required to finish the install.
+
 
 ### For vCenter:
 
@@ -110,27 +86,17 @@ Create a new virtual machine (if you are using an existing template, select the 
       - Expand the menu and select `Connect At Power On`
       - Click `Browse` and select the ISO you uploaded to your datastore
       - Select `IDE` as the Virtual Device Node
-    - Remove floppy drive, if present
-    - Remove SATA Controller, if present
 - After creating VM, click Power On in the `Actions` tab for your VM, then install Windows:
   - Select server with GUI
   - Select custom installation
   - Follow along the installation process, and add select a password for Administrator user
-- In the vCenter web client, "Install VMware Tools" in the VM `Summary` tab.
-- With the VM powered off, select `Edit Settings`
-  - Remove CD/DVD drive
-  - Select `New device` > `CD/DVD Drive` and click `Add`
-  - Under `New CD\DVD Drive`
-      - Select `Client Device` 
-      - Expand the menu and select `IDE` as the Virtual Device Node
-      - Note: `Connect At Power On` should **not** be selected
-  - Remove New SATA Controller, if present
+- In the vCenter web client, "Install VMware Tools" in the VM `Summary` tab. Restart the VM as required to finish the install.
 
 ## Step 2: Download BOSH PSModules
 
 Download the **bosh-psmodules.zip** for your desired release [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-Or, if you really need to build from source, follow the steps below.
+Or, if you really need to build from source, follow the steps below. (requires [Ruby](https://www.ruby-lang.org/en/downloads/) Latest 2.3.x version)
 
 - Clone [this repo](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder) on your host (NOT in the VM for your stemcell), and expand the submodules:
 
@@ -165,7 +131,8 @@ rake package:psmodules
 
 Download the **agent.zip** for your desired release [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-Or, if you really need to build from source, follow the steps below.
+Or, if you really need to build from source, follow the steps below. (requires [Golang](https://golang.org/dl/) Latest 1.8.x compiler and [Ruby](https://www.ruby-lang.org/en/downloads/) Latest 2.3.x version)
+
 - On your host (NOT in the VM for your stemcell), run `rake package:agent`
 - Transfer `build/agent.zip` you built in the previous step, or the `agent.zip` downloaded from the releases page to your Windows VM.
 
@@ -197,30 +164,20 @@ Sysprep the system and apply the recommended local security policy. This ensures
   - This will power off the VM
   - Do not turn the VM back on before exporting
 
-## Step 8: Export image to OVA format
+## Step 8: Convert VMDK file to a BOSH Stemcell
 
-If you are using VMware Fusion or Workstation, after powering off the VM locate the directory that has your VM's `.vmx` file. This defaults to
-the `Documents\\Virtual Machines\\VM-name\\VM-name.vmx` path in your user's home directory.
-Otherwise simply right click on the VM to find its location.
+Find the .VMDK file associated with the VM you just powered off in step 7 (or, if you are in vCenter, extract the OVA that you exported by renaming it as a `.tar` file and loading it with an archive program). In Fusion and Workstation the default directory for VM disk images is in `Documents` in your home directory, for example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on windows.
 
-Convert the vmx file into an OVA archive using `ovftool`:
+Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility, and choose a version for the stemcell.
 
+You can now create a stemcell:
 ```
-ovftool <PATH_TO_VMX_FILE> image.ova
-```
-
-## Step 9: Convert OVA file to a BOSH Stemcell
-
-The format of the rake task is `rake package:vsphere_ova[<path_to_ova>,<path_to_stemcell_destination_directory>,stemcell_version]`
-
-For example:
-```
-rake package:vsphere_ova[./build/image.ova,./build/stemcell,1035.0]
+stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.3
 ```
 
-NOTE: The OVA filename and destination path cannot currently have spaces in them (this will be fixed). Ensure you have run `gem install bundler` and `bundle install` before you try to run the task.
+`stembuild` will create the stemcell by default in your current directory. Note that it may take 10-20 minutes to complete.
 
-## Step 10: Testing Stemcell with bosh-windows-acceptance-tests
+## Step 9: Testing Stemcell with bosh-windows-acceptance-tests
 
 Here are the [instructions for running bosh-windows-acceptance-tests(BWATS)](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/tree/develop#testing-stemcell-with-bosh-windows-acceptance-tests)
 
