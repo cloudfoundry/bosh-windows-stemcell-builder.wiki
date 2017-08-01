@@ -71,10 +71,10 @@ NOTE: These are instructions for installing windows from a Windows installation 
 
 ### For vCenter:
 
-- If you are using an ISO, upload it to your datastore (you may need to install a web plugin to upload through your browser)
-  - Click vCenter -> Datastores
-  - Select desired datastore, and desired directory
-  - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO.
+- Upload the ISO to your datastore. 
+  - Click "Storage" in the front vCenter menu.
+  - Choose a datastore and click on (or create) the directory where you want the ISO.
+  - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
 
 Create a new virtual machine (if you are using an existing template, select the creation type `Deploy from template` and select a template):
 
