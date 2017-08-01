@@ -121,7 +121,7 @@ rake package:psmodules
 
 ## Step 4: Install CloudFoundry Cell requirements
 
-- On your windows VM, start `powershell` and run `Install-CFFeatures`
+- On your windows VM, start `powershell` and run `Install-CFFeatures`. Depending on the ISO you installed Windows from, you may need to run `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures` for this and all subsequent commands from BOSH PSModules.
 - **Optional** If you would like to apply the recommended ingress and service configuration:
     - Run the following powershell command `Protect-CFCell`
     
