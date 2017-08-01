@@ -166,7 +166,11 @@ Sysprep the system and apply the recommended local security policy. This ensures
 
 ## Step 8: Convert VMDK file to a BOSH Stemcell
 
-Find the .VMDK file associated with the VM you just powered off in step 7 (or, if you are in vCenter, extract the OVA that you exported by renaming it as a `.tar` file and loading it with an archive program). In Fusion and Workstation the default directory for VM disk images is in `Documents` in your home directory, for example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on windows.
+Find the .VMDK file associated with the VM you just powered off in step 7.
+
+If you are in vCenter, right click the VM and click "Template -> Export to OVF Template". Download the OVA locally (you do not need to include files in the floppy or CD Drive). You can also download the standalone vSphere client and click "File -> Export -> Export OVF Template". Rename the OVA you download to have a `.tar` extension. The VMDK file will be in this tar archive.
+
+In Fusion and Workstation the default directory for VM disk images is in `Documents` in your home directory, for example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on windows.
 
 Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility, and choose a version for the stemcell.
 
