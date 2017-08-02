@@ -5,13 +5,15 @@ Running .NET applications on VMs deployed from Windows 2012R2 stemcells requires
 on the stemcell you build. You can also visit [this link](https://msdn.microsoft.com/en-us/library/bb822049(v=vs.110).aspx)
 for some more detailed information.
 
-### .NET 4.6.x and .NET 4.5.x
+### .NET 4.7, 4.6.x, and .NET 4.5.x
 
-The latest versions of these .NET frameworks come by default on a fully updated windows2012R2 image.
+The latest versions of these .NET frameworks come by default on fully updated Windows Server 2012R2, according to Microsoft's release schedule. 
 
 Run through the manual stemcell build instructions for your IaaS as outlined [here for vSphere](create-manual-vsphere-stemcells.md)
 and [here for OpenStack](create-manual-openstack-stemcells.md). If you install all available Windows Updates and run the provisioning
-command `Install-CFFeatures` you will enable the latest .NET 4.6.x and .NET 4.5.x frameworks.
+command `Install-CFFeatures` you will enable the latest .NET 4.7, 4.6.x, and .NET 4.5.x frameworks.
+
+You can also install .NET framework updates via MSI packages during the stemcell build process if you like, if you need subsequent versions earlier than Microsoft's incorporation of those patches into the Windows Updates.
 
 ### .NET 3.5
 
