@@ -140,7 +140,7 @@ On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -age
 
 ## Step 6: Optimize and Compress Disk
 
-In order to reduce the stemcell size, you can run the following powershell modules to
+Windows 2012R2 stemcells can often be quite large, sometimes over the 10GB upload limit encoded into the BOSH director. In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
 
 - `Optimize-Disk` Run `dism` and clear unnecessary files
 - `Compress-Disk` Defrag and zero out the disk
