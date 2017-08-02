@@ -5,10 +5,21 @@ This document describes using VMware Workstation, VMware Fusion, and vCenter to 
 dependencies and then create a `.tgz` file that can be uploaded to your BOSH director and used
 with Cloud Foundry.
 
-**NOTE** This process is based on the fact that the operator is maintaining an updated template with all Windows recommended
-security updates. You can determine if your image needs updates by creating a VM with the image and going to control panel.
-If any critical or important updates are available we recommend installing updates first, then rebuilding the stemcell.
-Every release of this repo includes a file `updates.txt` that lists the currently recommended `KB` Microsoft hotfixes to have installed.
+### The TL;DR process looks like this:
+
+1. Start from a Windows ISO in your environment of choice
+2. Install Windows Updates (8+ hours)
+3. **Clone** the VM. (Save the original VM to run on updates in the future.)
+4. In the _clone_, install the BOSH Agent and PowerShell modules
+5. Sysprep the VM and export as a VMDK.
+6. Run `stembuild` to convert the VMDK into a stemcell.
+7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
+
+### About Windows Updates and Producing New Stemcells
+
+This process is based the operator maintaining a separate updated base template with all Windows recommended security updates. This image will serve as the basis for all future stemcells. 
+
+You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates first, then rebuilding the stemcell _from a clone of that original VM_. Every release of this repo includes a file `updates.txt` that lists the currently recommended `KB` Microsoft hotfixes to have installed.
 
 ### Dependencies
 
