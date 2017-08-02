@@ -9,7 +9,7 @@ for some more detailed information.
 
 The latest versions of these .NET frameworks come by default on fully updated Windows Server 2012R2, according to Microsoft's release schedule. 
 
-Run through the manual stemcell build instructions for your IaaS as outlined [here for vSphere](create-manual-vsphere-stemcells.md)
+Run through the manual stemcell build instructions for your IaaS as outlined [here for vSphere](wiki/Creating-a-vSphere-Stemcell-by-Hand)
 and [here for OpenStack](create-manual-openstack-stemcells.md). If you install all available Windows Updates and run the provisioning
 command `Install-CFFeatures` you will enable the latest .NET 4.7, 4.6.x, and .NET 4.5.x frameworks.
 
