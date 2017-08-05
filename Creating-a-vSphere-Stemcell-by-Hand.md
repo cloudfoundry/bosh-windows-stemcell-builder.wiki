@@ -29,7 +29,6 @@ You will need:
   It is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [Windows ISO](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2) (evaluation. you can also use a custom base image)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account
-* [VMware Tools](https://packages.vmware.com/tools/esx/6.0latest/windows/x64/VMware-tools-10.0.9-3917699-x86_64.exe)
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
 
 ## Step 1: Create base VM for stemcell
