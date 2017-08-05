@@ -25,7 +25,7 @@ You can determine if your image needs updates by creating a VM with the image an
 
 You will need:
 
-* [ovftool](https://www.vmware.com/support/developer/ovf/) (only required for Workstation and Fusion). Please make sure `ovftool` command is available from your command line path.
+* [ovftool](https://www.vmware.com/support/developer/ovf/) Please make sure `ovftool` command is available from your command line path.
   It is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [Windows ISO](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2) (evaluation. you can also use a custom base image)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account
