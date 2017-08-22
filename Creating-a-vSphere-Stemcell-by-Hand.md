@@ -161,7 +161,7 @@ Windows 2012R2 stemcells can often be quite large, sometimes over the 10GB uploa
 
 Sysprep the system and apply the recommended local security policy. This ensures uptime as well as secure operations of the stemcell's VMs, especially when deployed with Cloud Foundry. (One notable behavior this sets is to disable Windows Automatic Updates, which tends to restart the OS. When this occurs, BOSH will attempt to recreate the VM.)
 
-  **Note:** If you are using a volume licensed copy of Windows, leave `PRODUCT_KEY` blank or provide the [KMS client key](https://technet.microsoft.com/en-us/library/jj612867(v=ws.11).aspx) for your version of Windows.
+  **Note:** If you are using a volume licensed copy of Windows, leave `PRODUCT_KEY` blank.
 
   **Note:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a bug that will be fixed in future versions as noted.
 
