@@ -165,6 +165,8 @@ Sysprep the system and apply the recommended local security policy. This ensures
 
   **Note:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a bug that will be fixed in future versions as noted.
 
+  **NOTE:** If you are invoking the sysprep command with `powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...`, please make sure to wrap the entire sysprep invocation in double quotes, for example `powershell -ExecutionPolicy Bypass -Command "Invoke-Sysprep -IaaS vsphere -NewPassword Foobar123! -Owner Bob -Organization 'Bob Company Org'"`
+
   - Download [lgpo.exe](https://msdnshared.blob.core.windows.net/media/2016/09/LGPOv2-PRE-RELEASE.zip) to the Windows VM you are provisioning and save `lgpo.exe` to `C:\Windows\lgpo.exe`
   - Run the following powershell command `Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION>`
   - This will power off the VM
