@@ -9,7 +9,7 @@ with Cloud Foundry.
 
 ### The TL;DR process looks like this:
 
-1. Start from a Windows ISO in your environment of choice
+1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
 2. Install Windows Updates (8+ hours)
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
 4. In the _clone_, install the BOSH Agent and PowerShell modules
@@ -37,12 +37,16 @@ You will need:
 
 NOTE: These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
 
+### Disk Size to 128GB+
+
+Currently, BOSH Windows does not yet support ephemeral and persistent disks. To ensure you don't run into disk size problems especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
+
 ### For VMware Fusion:
 
 1. File => New
 1. Select Installation Method: Create a custom virtual machine
 1. Choose Operating System: Microsoft Windows => Windows Server 2012
-1. Choose a Virtual Disk: Create a new virtual disk (default settings are fine)
+1. Choose a Virtual Disk: Create a new virtual disk. _Size this to 128GB+._
 1. Select `Customize Settings`. Save the VM before continuing (any name will do)
 1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
   - Check the box 'Connect CD/DVD Drive'
@@ -70,7 +74,7 @@ NOTE: These are instructions for installing windows from a Windows installation 
   - LSI logic SAS Contoller Type
   - SCSI Disk Type 
   - Create a new virtual Disk
-  - Adjust the size (Default 60GB) and Store virtual disk as a single file
+  - Adjust the size to 128GB+ and Store virtual disk as a single file
   - Before finishing, select Customize Hardware:
     - Select New CD/DVD
     - Select "Use ISO Image file" and browse for the correct ISO
@@ -93,6 +97,7 @@ Create a new virtual machine (if you are using an existing template, select the 
 - In `Select compatibility` ensure that you choose `ESXi 5.5 and later` 
 - Select Windows as `Guest OS Family` and Microsoft Windows Server 2012 as `Guest OS version`
 - In `Customize hardware`
+    - Under New Hard disk, _ensure it has a size of 128GB or greater._
     - Under `New CD\DVD Drive`
       - Select `Datastore ISO File` 
       - Expand the menu and select `Connect At Power On`
@@ -201,4 +206,5 @@ Here are the [instructions for running bosh-windows-acceptance-tests(BWATS)](htt
 
 # Known Issues
 
+- Disks need to be 128GB or greater until BOSH Windows supports ephemeral/persistent disks.
 - There is a known issue using special characters in the password during the sysrep step. We recommend only using the "!" as a special character until this issue is resolved.
