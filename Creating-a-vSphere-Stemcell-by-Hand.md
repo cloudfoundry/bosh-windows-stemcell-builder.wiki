@@ -141,6 +141,11 @@ rake package:psmodules
 - On your windows VM, start `powershell` and run `Install-CFFeatures`. Depending on the ISO you installed Windows from, you may need to run `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures` for this and all subsequent commands from BOSH PSModules.
 - **Optional** If you would like to apply the recommended ingress and service configuration:
     - Run the following powershell command `Protect-CFCell`
+- **Optional** Install SSH
+    - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
+    - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
+    - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
+
     
 **Note:** To make sure you have the proper .NET Framework version(s) installed, follow [this guide](manual-stemcell-dotnet-version-guide)
 
