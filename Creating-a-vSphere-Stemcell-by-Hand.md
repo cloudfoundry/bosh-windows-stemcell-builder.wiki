@@ -51,7 +51,8 @@ Currently, BOSH Windows does not yet support ephemeral and persistent disks. To 
 1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
   - Check the box 'Connect CD/DVD Drive'
   - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base iso
-1. Click the hard drive settings
+1. Click the hard disk settings
+  - Set the Disk Size to 128GB+
   - Click "Advanced options"
   - Uncheck the box "Split into multiple files" and hit apply changes
 1. Start VM - Go through Windows installation process if you need to with your ISO (recommend select "Windows Server 2012 Standard with a GUI" if going through installation)
