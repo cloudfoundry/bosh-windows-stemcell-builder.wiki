@@ -201,7 +201,7 @@ Download the latest release of the [stembuild](https://github.com/pivotal-cf-exp
 
 You can now create a stemcell:
 ```
-stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.3
+stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.4
 ```
 
 `stembuild` will create the stemcell by default in your current directory. Note that it may take 10-20 minutes to complete.
