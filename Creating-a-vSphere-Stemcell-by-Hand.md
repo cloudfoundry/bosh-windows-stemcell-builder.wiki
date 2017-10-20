@@ -46,7 +46,7 @@ Currently, BOSH Windows does not yet support ephemeral and persistent disks. To 
 1. File => New
 1. Select Installation Method: Create a custom virtual machine
 1. Choose Operating System: Microsoft Windows => Windows Server 2012
-1. Choose a Virtual Disk: Create a new virtual disk. _Size this to 128GB+._
+1. Choose a Virtual Disk: Create a new virtual disk.
 1. Select `Customize Settings`. Save the VM before continuing (any name will do)
 1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
   - Check the box 'Connect CD/DVD Drive'
