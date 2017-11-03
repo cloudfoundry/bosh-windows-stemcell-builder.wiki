@@ -137,18 +137,23 @@ rake package:psmodules
 - Transfer the `build/bosh-psmodules.zip` you built in Step 2, or the `bosh-psmodules.zip` downloaded from the releases page to your Windows VM (Note: you can just drag and drop files if you have installed VMware tools in your VM and are running Workstation or Fusion)
 - Unzip the zip file and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 
+**Note:** Depending on the ISO you installed Windows from, you may need to run commands from BOSH PSModules by specifying an explicit execution policy, like this:
+
+    powershell -ExecutionPolicy Bypass -Command <cmdlet>
+
+where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
+
+
 ## Step 4: Install CloudFoundry Cell requirements
 
-- On your windows VM, start `powershell` and run `Install-CFFeatures2012`. Depending on the ISO you installed Windows from, you may need to run `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012` for this and all subsequent commands from BOSH PSModules.
-- **Optional** If you would like to apply the recommended ingress and service configuration:
-    - Run the following powershell command `Protect-CFCell`
+- On your Windows VM, start `powershell` and run `Install-CFFeatures2012`. 
+- Apply the recommended ingress and service configuration by running `Protect-CFCell` in PowerShell.
 - **Optional** Install SSH
     - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
     - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
     - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
+- Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
-    
-**Note:** To make sure you have the proper .NET Framework version(s) installed, follow [this guide](manual-stemcell-dotnet-version-guide)
 
 ## Step 5: Download & Install BOSH Agent
 
@@ -161,12 +166,14 @@ Or, if you really need to build from source, follow the steps below. (requires [
 
 On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
 
+
 ## Step 6: Optimize and Compress Disk
 
 Windows 2012R2 stemcells can often be quite large, sometimes over the 10GB upload limit encoded into the BOSH director. In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
 
 - `Optimize-Disk` Run `dism` and clear unnecessary files
 - `Compress-Disk` Defrag and zero out the disk
+
 
 ## Step 7: Sysprep and apply security policies
 
