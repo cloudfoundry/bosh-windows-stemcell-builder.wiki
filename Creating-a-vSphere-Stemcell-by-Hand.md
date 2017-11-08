@@ -206,9 +206,10 @@ In Fusion and Workstation the default directory for VM disk images is in `Docume
 
 Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility, and choose a version for the stemcell.
 
-You can now create a stemcell:
+You can now create a stemcell using the `stembuild` utility. Specify the version of the packages you downloaded in the `version` flag. For example, if you downloaded the `1200.7` release, then specify that in option:
+
 ```
-stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.4
+stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.7
 ```
 
 `stembuild` will create the stemcell by default in your current directory. Note that it may take 10-20 minutes to complete.
