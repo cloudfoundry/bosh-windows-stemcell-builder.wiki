@@ -214,10 +214,6 @@ stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 12
 
 `stembuild` will create the stemcell by default in your current directory. Note that it may take 10-20 minutes to complete.
 
-## Step 9: Testing Stemcell with bosh-windows-acceptance-tests
-
-Here are the [instructions for running bosh-windows-acceptance-tests(BWATS)](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/tree/develop#testing-stemcell-with-bosh-windows-acceptance-tests)
-
 # Known Issues
 
 - Disks need to be 128GB or greater until BOSH Windows supports ephemeral/persistent disks.
