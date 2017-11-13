@@ -189,7 +189,19 @@ The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH d
 Use the [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release) to enable the SSH service with the `enable_ssh` job.
 
 
-## Step 5: Download and Install the BOSH Agent
+## Step 5: Optimize and Compress the Disk
+
+Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director (they're also rather unwieldy to manage).
+
+In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can do the following:
+
+- Restart the VM.
+- In Powershell, run:
+  - `Optimize-Disk` - Runs `dism` to clear unnecessary files.
+  - `Compress-Disk` - Defragments and "zeroes out" the disk.
+
+
+## Step 6: Download and Install the BOSH Agent
 
 The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
 
@@ -198,18 +210,6 @@ The BOSH Agent is the core component used to communicate with the BOSH director 
 - On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
 
 For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
-
-
-## Step 6: Optimize and Compress the Disk
-
-Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director. (They're also rather unwieldy to manage.)
-
-In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
-
-- `Optimize-Disk` - Runs `dism` to clear unnecessary files.
-- `Compress-Disk` - Defragments and "zeroes out" the disk.
-
-Note that these functions may require an OS restart to complete.
 
 
 ## Step 7: Sysprep and Applying Security Policies
