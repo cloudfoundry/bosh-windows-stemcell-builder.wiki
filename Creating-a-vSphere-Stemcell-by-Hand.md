@@ -248,11 +248,11 @@ make sure to wrap the entire sysprep invocation in double quotes, for example:
 
 While it is not recommended, it is possible to sysprep the image without applying the included security policies (v1079.0 and later only). As of version 1200.6, the included policies have been hardened against the [CIS MS-L1 security benchmark](https://www.cisecurity.org/cis-benchmarks/).
 
-Skipping these policies is typically acceptable for development setups or testing scenarios that don't require such security, or if you are using your own local policies. To do this, use the `-SkipLGPO` flag:
+Skipping these policies is typically acceptable for development setups or testing scenarios that don't require such security, or if you are using your own local policies.
 
-- Run the following powershell command `Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION> -SkipLGPO`
-- This will power off the VM.
-- Do not turn the VM back on before exporting.
+To do this, use the `-SkipLGPO` flag when invoking the `Invoke-Sysprep` command. For example:
+
+    Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -SkipLGPO
 
 The security policies that ship with the stemcell packages are tested with Cloud Foundry. Using your own policies, while possible, may interfere with the operation of Cloud Foundry components.
 
