@@ -12,16 +12,16 @@ with Cloud Foundry.
 1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
 2. Install Windows Updates (8+ hours)
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
-4. In the _clone_, install the BOSH Agent and PowerShell modules
+4. In the _clone_, install the BOSH Agent and PowerShell modules.
 5. Sysprep the VM and export as a VMDK.
 6. Run `stembuild` to convert the VMDK into a stemcell.
 7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
 
 ### About Windows Updates and Producing New Stemcells
 
-This process is based the operator maintaining a separate updated base template with all Windows recommended security updates. This image will serve as the basis for all future stemcells. 
+This process is based on an operator maintaining a separate updated base template with all Windows recommended security updates. This image will serve as the basis for all future stemcells.
 
-You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates first, then rebuilding the stemcell _from a clone of that original VM_. Every release of this repo includes a file `updates.txt` that lists the currently recommended `KB` Microsoft hotfixes to have installed.
+You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates first, then rebuilding the stemcell _from a new clone of the original VM_. Every release of this repo includes a file `updates.txt` that lists the recommended `KB` Microsoft hotfixes to have installed for that version.
 
 ### Dependencies
 
@@ -35,11 +35,11 @@ You will need:
 
 ## Step 1: Create base VM for stemcell
 
-NOTE: These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
+NOTE: These are instructions for installing Windows from a Windows installation disk ISO (typically a volume licensed ISO). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
 
 ### Disk Size to 128GB+
 
-Currently, BOSH Windows does not yet support ephemeral and persistent disks. To ensure you don't run into disk size problems especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
+BOSH Windows does not yet support the ephemeral and persistent disk feature. To ensure you don't run into disk size problems, especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
 
 ### For VMware Fusion:
 
@@ -50,11 +50,11 @@ Currently, BOSH Windows does not yet support ephemeral and persistent disks. To 
 1. Select `Customize Settings`. Save the VM before continuing (any name will do)
 1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
   - Check the box 'Connect CD/DVD Drive'
-  - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base iso
-1. Click the hard disk settings
+  - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base ISO.
+1. Click the hard disk settings:
   - Set the Disk Size to 128GB+
   - Click "Advanced options"
-  - Uncheck the box "Split into multiple files" and hit apply changes
+  - Uncheck the box "Split into multiple files" and click apply changes.
 1. Start VM - Go through Windows installation process if you need to with your ISO (recommend select "Windows Server 2012 Standard with a GUI" if going through installation)
 1. Install VMware Tools (in Fusion, you can do this easily from the menu bar with "Virtual Machine" => "Install VMWare Tools", then following install instructions. Restart the VM as required to finish the install.
 
@@ -64,18 +64,17 @@ Currently, BOSH Windows does not yet support ephemeral and persistent disks. To 
 - Install VMWare workstation (> version 12 Pro)
 - Create a new Virtual Machine 
   - Custom Advanced
-  - Select Worksation 9.x Compatibility
+  - Select Workstation 9.x Compatibility
   - Select "I will install operating system later"
-  - Select the Windows 2012 version
-  - Choose a name
-  - BIOS
-  - Adjust the appropriate Number of cores and processors
+  - Select "Windows 2012" as the version
+  - Choose a name for the image
+  - Adjust the appropriate number of cores and processors
   - Adjust the appropriate memory
   - Select the correct Network Type (NAT)
   - LSI logic SAS Contoller Type
   - SCSI Disk Type 
-  - Create a new virtual Disk
-  - Adjust the size to 128GB+ and Store virtual disk as a single file
+  - Create a new virtual disk
+  - Adjust the size to 128GB+ and specify to store the virtual disk as a single file
   - Before finishing, select Customize Hardware:
     - Select New CD/DVD
     - Select "Use ISO Image file" and browse for the correct ISO
@@ -114,7 +113,7 @@ Create a new virtual machine (if you are using an existing template, select the 
 
 Download the **bosh-psmodules.zip** for your desired release [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-Or, if you really need to build from source, follow the steps below. (requires [Ruby](https://www.ruby-lang.org/en/downloads/) Latest 2.3.x version)
+Or, if you really need to build from source, follow the steps below. (Requires [Ruby](https://www.ruby-lang.org/en/downloads/) version 2.3.x.)
 
 - Clone [this repo](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder) on your host (NOT in the VM for your stemcell), and expand the submodules:
 
@@ -144,22 +143,23 @@ rake package:psmodules
 where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
 
 
-## Step 4: Install CloudFoundry Cell requirements
+## Step 4: Install Cloud Foundry Diego Cell requirements
 
 - On your Windows VM, start `powershell` and run `Install-CFFeatures2012`. 
 - Apply the recommended ingress and service configuration by running `Protect-CFCell` in PowerShell.
-- **Optional** Install SSH
-    - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
-    - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
-    - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
+### Optional Install OpenSSH
 
-## Step 5: Download & Install BOSH Agent
+- Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
+- Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
+- Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
+
+## Step 5: Download & Install the BOSH Agent
 
 Download the **agent.zip** for your desired release [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-Or, if you really need to build from source, follow the steps below. (requires [Golang](https://golang.org/dl/) Latest 1.8.x compiler and [Ruby](https://www.ruby-lang.org/en/downloads/) Latest 2.3.x version)
+Or, if you really need to build from source, follow the steps below. (Requires [Golang](https://golang.org/dl/) Latest 1.8.x compiler and [Ruby](https://www.ruby-lang.org/en/downloads/) version 2.3.x.)
 
 - On your host (NOT in the VM for your stemcell), run `rake package:agent`
 - Transfer `build/agent.zip` you built in the previous step, or the `agent.zip` downloaded from the releases page to your Windows VM.
@@ -169,34 +169,42 @@ On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -age
 
 ## Step 6: Optimize and Compress Disk
 
-Windows 2012R2 stemcells can often be quite large, sometimes over the 10GB upload limit encoded into the BOSH director. In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
+Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit encoded into the BOSH director. In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
 
-- `Optimize-Disk` Run `dism` and clear unnecessary files
-- `Compress-Disk` Defrag and zero out the disk
+- `Optimize-Disk` - Runs `dism` to clear unnecessary files.
+- `Compress-Disk` - Defragments and "zeroes out" the disk.
+
+Note that these functions may require an OS restart to complete.
 
 
 ## Step 7: Sysprep and apply security policies
 
-Sysprep the system and apply the recommended local security policy. This ensures uptime as well as secure operations of the stemcell's VMs, especially when deployed with Cloud Foundry. (One notable behavior this sets is to disable Windows Automatic Updates, which tends to restart the OS. When this occurs, BOSH will attempt to recreate the VM.)
-
-  **Note:** If you are using a volume licensed copy of Windows, leave `PRODUCT_KEY` blank.
-
-  **Note:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a bug that will be fixed in future versions as noted.
-
-  **Note:** If you are invoking the sysprep command with `powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...`, please make sure to wrap the entire sysprep invocation in double quotes, for example: `powershell -ExecutionPolicy Bypass -Command "Invoke-Sysprep -IaaS vsphere -NewPassword Foobar123! -Owner Bob -Organization 'Bob Company Org'"`
+This step syspreps the system and applies the recommended local security policy. This helps ensure the uptime and the secure operations of the stemcell's VMs, especially when deployed with Cloud Foundry. (One notable behavior this sets is to disable Windows Automatic Updates, which tends to restart the OS. When this occurs, BOSH will attempt to recreate the VM.)
 
   - Download [lgpo.exe](https://msdnshared.blob.core.windows.net/media/2016/09/LGPOv2-PRE-RELEASE.zip) to the Windows VM you are provisioning and save `lgpo.exe` to `C:\Windows\lgpo.exe`
-  - Run the following powershell command `Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION>`
+  - Run the following powershell command
+```
+Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION>
+```
   - This will power off the VM
-  - Do not turn the VM back on before exporting
-  
-  **For release versions 1079 and later:** While it is not recommended, it is possible to sysprep the image without applying these policies. You may do this in development setups or testing scenarios that don't require such security, or if you are using your own local policies. To do this, use the `-SkipLGPO` flag:
+  - Do not turn the VM back on before exporting.
+
+**Note:** If you are using a volume licensed copy of Windows, leave `PRODUCT_KEY` blank. `OWNER` and `ORGANIZATION` are optional.
+
+**Note:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a bug that will be fixed in future versions as noted.
+
+**Note:** If you are invoking the sysprep command with `powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...`, please make sure to wrap the entire sysprep invocation in double quotes, for example: `powershell -ExecutionPolicy Bypass -Command "Invoke-Sysprep -IaaS vsphere -NewPassword Foobar123! -Owner Bob -Organization 'Bob Company Org'"`
+
+**For release versions 1079 and later:** While it is not recommended, it is possible to sysprep the image without applying these policies. You may do this in development setups or testing scenarios that don't require such security, or if you are using your own local policies. To do this, use the `-SkipLGPO` flag:
 
   - Run the following powershell command `Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION> -SkipLGPO`
-  - This will power off the VM
-  - Do not turn the VM back on before exporting
+  - This will power off the VM.
+  - Do not turn the VM back on before exporting.
 
-## Step 8: Convert VMDK file to a BOSH Stemcell
+The security policies that ship with the stemcell packages are tested with Cloud Foundry. Using your own policies, while possible, may interfere with the operation of Cloud Foundry components.
+
+
+## Step 8: Export and convert the VMDK file to a BOSH Stemcell
 
 Find the .VMDK file associated with the VM you just powered off in step 7.
 
