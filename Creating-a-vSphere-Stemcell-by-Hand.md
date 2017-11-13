@@ -32,19 +32,26 @@ You will need:
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 
-
-## Step 1: Create a base VM for the stemcell
-
-### Pick a Build Tool
-
-Instructions below cover using vCenter, VMware Fusion, and VMware Workstation, to host the Windows VMs.
-
-### Set the Disk Size to 128GB+
+### Setting the Disk Size to 128GB+
 
 BOSH does not yet support the ephemeral and persistent disk feature for Windows VMs. Without this feature, Windows VMs on vSphere are created reflecting the size of the original virtual disk used to build the stemcell, regardless of what is specified in the deployment manifest.
 
 To ensure you don't run into disk size problems, especially on Cloud Foundry, we recommend to **_set your VM disk size to 128GB or greater_** while building the stemcell.
 
+### Stemcell Versions
+
+Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step that packages the stemcell.
+
+### On PowerShell
+
+Depending on the ISO you use, you may need to run the PowerShell commands in this guide by specifying an explicit execution policy, like this:
+
+    powershell -ExecutionPolicy Bypass -Command <cmdlet>
+
+where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
+
+
+## Step 1: Create a base VM for the stemcell
 
 ### Setup in VMware Fusion:
 
@@ -64,7 +71,8 @@ Customize the VM.
 - Click the hard disk settings:
   - Set the Disk Size to 128GB+
   - Click "Advanced options"
-  - Uncheck the box "Split into multiple files" and click "Apply changes."
+  - Uncheck the box "Split into multiple files."
+- Click "Apply changes."
 
 Install Windows Server.
 
@@ -161,12 +169,6 @@ For building these packages from source, [see this guide](https://github.com/clo
 - Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM (Note: If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools in your VM.)
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 
-**Note:** Depending on the ISO you installed Windows from, you may need to run commands from BOSH PSModules by specifying an explicit execution policy, like this:
-
-    powershell -ExecutionPolicy Bypass -Command <cmdlet>
-
-where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
-
 
 ## Step 4: Install Cloud Foundry Diego Cell requirements
 
@@ -198,7 +200,7 @@ The BOSH Agent is the core component used to communicate with the BOSH director 
 For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
 
-## Step 6: Optimize and Compress Disk
+## Step 6: Optimize and Compress the Disk
 
 Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director. (They're also rather unwieldy to manage.)
 
@@ -210,12 +212,14 @@ In order to reduce the stemcell size so you don't have to change this limit (thr
 Note that these functions may require an OS restart to complete.
 
 
-## Step 7: Sysprep and applying security policies
+## Step 7: Sysprep and Applying Security Policies
 
-This step "syspreps" the system and applies the recommended local security policy. This helps ensure the up-time and the secure operations of the stemcell's VMs, especially when deployed on Cloud Foundry. (One notable behavior this sets is to disable Windows Automatic Updates, which tends to restart the OS. When this occurs, BOSH will attempt to recreate the VM.)
+This step "syspreps" the system and applies the recommended local security policy. This helps ensure the up-time and the secure operations of the stemcell's VMs, especially when deployed on Cloud Foundry.
 
-- Download [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) to the Windows VM you are provisioning and save `lgpo.exe` to `C:\Windows\lgpo.exe`
-- Run the following powershell command
+One notable behavior this sets is to disable services that could cause restarts, like Windows Automatic Updates. OS restarts are not supported on BOSH-deployed Windows VMs, as the BOSH director will "resurrect" (i.e. destroy and repave) the VM.
+
+- Copy [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) to the Windows VM at location `C:\Windows\lgpo.exe`
+- Run the following command in PowerShell:
 
 ```
 Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION>
@@ -224,13 +228,25 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 - This will power off the VM.
 - Do not turn the VM back on before exporting.
 
-**Note:** If you are using a volume licensed copy of Windows, leave `PRODUCT_KEY` blank. `OWNER` and `ORGANIZATION` are always optional. Set them if your organization requires it.
+### Notes
 
-**Note:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a bug that will be fixed in future versions as noted.
+**Arguments:** If you are using a volume licensed copy of Windows, you do not need to provide `-ProductKey <PRODUCT_KEY>`, as activation typically occurs via a KMS server. The `OWNER` and `ORGANIZATION` flags are always optional. Set them if your organization requires it.
 
-**Note:** If you are invoking the sysprep command with `powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...`, please make sure to wrap the entire sysprep invocation in double quotes, for example: `powershell -ExecutionPolicy Bypass -Command "Invoke-Sysprep -IaaS vsphere -NewPassword Foobar123! -Owner Bob -Organization 'Bob Company Org'"`
+**Known issue regarding passwords:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a known issue that will be fixed in future versions.
 
-**For release versions 1079 and later:** While it is not recommended, it is possible to sysprep the image without applying these policies. You may do this in development setups or testing scenarios that don't require such security, or if you are using your own local policies. To do this, use the `-SkipLGPO` flag:
+**PowerShell tip:** If you are invoking this sysprep command by specifying an execution policy, i.e.
+
+    powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...
+
+make sure to wrap the entire sysprep invocation in double quotes, for example:
+
+    powershell -ExecutionPolicy Bypass -Command "Invoke-Sysprep -IaaS vsphere -NewPassword Foobar123! -Owner Bob -Organization 'Bob Company Org'"
+
+### Regarding Security Policies
+
+While it is not recommended, it is possible to sysprep the image without applying the included security policies (v1079.0 and later only). As of version 1200.6, the included policies have been hardened against the [CIS MS-L1 security benchmark](https://www.cisecurity.org/cis-benchmarks/).
+
+Skipping these policies is typically acceptable for development setups or testing scenarios that don't require such security, or if you are using your own local policies. To do this, use the `-SkipLGPO` flag:
 
 - Run the following powershell command `Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KEY> -Owner <OWNER> -Organization <ORGANIZATION> -SkipLGPO`
 - This will power off the VM.
@@ -249,22 +265,34 @@ Find the .VMDK file associated with the VM you just powered off in Step 7.
 - Download the OVA to your workstation. (You do not need to include files in the floppy or CD Drive.) You can also download the standalone vSphere client and click "File -> Export -> Export OVF Template".
 - Rename the OVA you download to have a `.tar` extension. The VMDK file will be in this tar archive.
 
-### Fusion and Worktation
+### Fusion and Workstation
 
-- The default directory for VM disk images is in `Documents` in your home directory. For example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on Windows.
+- The default directory for VM disk images is in `Documents` in your home directory. For example:
+  - macOS: `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk`
+  - Windows: `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk`
 - Locate the VMDK for the VM you created and take note of its location.
 
 
 ## Step 9: Convert the VMDK to a BOSH Stemcell
 
-- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility, and choose a version for the stemcell.
-- You can now create a stemcell using the `stembuild` utility. Make sure you specify the version of the packages you downloaded in the `version` flag. For example, if you downloaded the `1200.7` release, then specify that in the option:
+This final step typically takes about 10-20 minutes to complete.
+
+- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility
+- Place the `stembuild` executable in your path.
+- Make note of the path to the VMDK from step 8 and the version of the stemcell you're building.
+- Build the stemcell with the following command:
 
 ```
-stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version 1200.7
+stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version <YOUR_VERSION_HERE>
 ```
 
-`stembuild` will create the stemcell in the directory you execute it. Note that it may take 10-20 minutes to complete. `stembuild` requires `ovftool` to be in your system's PATH. It invokes `ovftool` to ensure the disk image is converted to the appropriate format.
+Make sure you specify the version of the packages you downloaded in the `-version` flag. For example, if you downloaded the `1200.7` release, then specify that in the option.
+
+`stembuild` will create the stemcell in the directory you execute it in.
+
+`stembuild` requires `ovftool` to be in your system's PATH. It invokes `ovftool` to convert the disk image to the appropriate stemcell format and apply the proper configuration.
+
+The stemcell is ready for use.
 
 
 # Known Issues
