@@ -1,16 +1,14 @@
 ## Introduction
 
-These instructions target Windows Server 2012R2. For Windows Server 2016, please see [this wiki page](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-Windows-2016-vSphere-Stemcell-by-Hand).
+These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2. For Windows Server 2016, please see [this wiki page](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-Windows-2016-vSphere-Stemcell-by-Hand).
 
-This document describes using VMware Workstation, VMware Fusion, and vCenter to install the BOSH
-dependencies on a Windows VM and then create a `.tgz` file that can be uploaded to your BOSH director and used
-with Cloud Foundry.
+Using VMware Workstation, VMware Fusion, or vCenter, you can install the BOSH dependencies on a Windows VM and then create a `.tgz` file that can be uploaded to a BOSH director and used with Cloud Foundry.
 
 ### The TL;DR process looks like this:
 
 1. From a Windows ISO, deploy a Windows VM in your environment of choice. _Set disk size to 128GB+._
 2. Install Windows Updates (8+ hours).
-3. **Clone** the VM. (Save the original VM to run on updates in the future.)
+3. **Clone** the VM. (Save the original VM to run Windows updates on in the future.)
 4. In the _clone_, install the BOSH Agent and PowerShell modules.
 5. Sysprep the VM and export as a VMDK.
 6. Run `stembuild` to convert the VMDK into a stemcell.
@@ -18,29 +16,37 @@ with Cloud Foundry.
 
 ### About Windows Updates and Producing New Stemcells
 
-This process is based on an operator maintaining a separate updated base template with all Windows recommended security updates. This image will serve as the basis for all future stemcells.
+This process starts with an operator creating a base Windows VM from a volume-licensed ISO and subsequently maintaining that base template with all Windows recommended security updates, but without the BOSH dependencies.
 
-You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates first, then rebuilding the stemcell _from a new clone of the original VM_. Every release of this repo includes a file `updates.txt` that lists the recommended `KB` Microsoft hotfixes to have installed for that version.
+This VM will serve as the base for all future stemcells, produced from clones of that base VM. This way, you can build new stemcells without having to run Windows Updates from scratch each time. You can also use a "snapshot" feature to maintain an updated Windows image that doesn't contain the BOSH dependencies.
+
+You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available, we recommend installing updates, then rebuilding the stemcell _from a new clone of the original VM_. Every release of this repo includes a file, `updates.txt`, that lists the recommended `KB` Microsoft hotfixes to have installed for that particular stemcell version.
 
 ### Dependencies
 
 You will need:
 
-* [ovftool](https://www.vmware.com/support/developer/ovf/) Please make sure `ovftool` command is available from your command line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
+* [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * Windows Server 2012R2 ISO from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
+* [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319)
 
 
 ## Step 1: Create a base VM for the stemcell
 
-NOTE: These are instructions for creating a VM from a Windows installation disk ISO (typically a volume licensed ISO). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
+### Pick a Build Tool
+
+Instructions below cover using vCenter, VMware Fusion, and VMware Workstation, to host the Windows VMs.
 
 ### Set the Disk Size to 128GB+
 
-BOSH Windows does not yet support the ephemeral and persistent disk feature. To ensure you don't run into disk size problems, especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
+BOSH does not yet support the ephemeral and persistent disk feature for Windows VMs. Without this feature, Windows VMs on vSphere are created reflecting the size of the original virtual disk used to build the stemcell, regardless of what is specified in the deployment manifest.
 
-### For VMware Fusion:
+To ensure you don't run into disk size problems, especially on Cloud Foundry, we recommend to **_set your VM disk size to 128GB or greater_** while building the stemcell.
+
+
+### Setup in VMware Fusion:
 
 1. File => New
 1. Select Installation Method: Create a custom virtual machine
@@ -54,14 +60,14 @@ BOSH Windows does not yet support the ephemeral and persistent disk feature. To 
   - Set the Disk Size to 128GB+
   - Click "Advanced options"
   - Uncheck the box "Split into multiple files" and click apply changes.
-1. Start VM - Go through Windows installation process if you need to with your ISO (recommend select "Windows Server 2012 Standard with a GUI" if going through installation)
+1. Start the VM. Go through the Windows installation process if necessary, selecting "Windows Server 2012 Standard with a GUI."
 1. Install VMware Tools (in Fusion, you can do this easily from the menu bar with "Virtual Machine" => "Install VMWare Tools", then following install instructions. Restart the VM as required to finish the install.
 
 
-### For VMware Workstation:
+### Setup in VMware Workstation:
 
 - Install VMWare workstation (> version 12 Pro)
-- Create a new Virtual Machine 
+- Create a new Virtual Machine
   - Custom Advanced
   - Select Workstation 9.x Compatibility
   - Select "I will install operating system later"
@@ -71,7 +77,7 @@ BOSH Windows does not yet support the ephemeral and persistent disk feature. To 
   - Adjust the appropriate memory
   - Select the correct Network Type (NAT)
   - LSI logic SAS Contoller Type
-  - SCSI Disk Type 
+  - SCSI Disk Type
   - Create a new virtual disk
   - Adjust the size to 128GB+ and specify to store the virtual disk as a single file
   - Before finishing, select Customize Hardware:
@@ -84,21 +90,21 @@ BOSH Windows does not yet support the ephemeral and persistent disk feature. To 
 - After the VM has started successfully, right-click the machine name in Workstation and Install VMware Tools. Restart the VM as required to finish the install.
 
 
-### For vCenter:
+### Setup in vCenter:
 
-- Upload the ISO to your datastore. 
+- Upload the ISO to your datastore.
   - Click "Storage" in the front vCenter menu.
   - Choose a datastore and click on (or create) the directory where you want the ISO.
   - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
 
 Create a new virtual machine (if you are using an existing template, select the creation type `Deploy from template` and select a template):
 
-- In `Select compatibility` ensure that you choose `ESXi 5.5 and later` 
+- In `Select compatibility` ensure that you choose `ESXi 5.5 and later`
 - Select Windows as `Guest OS Family` and Microsoft Windows Server 2012 as `Guest OS version`
 - In `Customize hardware`
     - Under New Hard disk, _ensure it has a size of 128GB or greater._
     - Under `New CD\DVD Drive`
-      - Select `Datastore ISO File` 
+      - Select `Datastore ISO File`
       - Expand the menu and select `Connect At Power On`
       - Click `Browse` and select the ISO you uploaded to your datastore
       - Select `IDE` as the Virtual Device Node
@@ -113,28 +119,13 @@ Create a new virtual machine (if you are using an existing template, select the 
 
 Download the **bosh-psmodules.zip** for your target stemcell version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-Or, if you really need to build from source, follow the steps below. (Requires [Ruby](https://www.ruby-lang.org/en/downloads/) version 2.3.x.)
+For building these packages from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
-- Clone [this repo](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder) on your host (NOT in the VM for your stemcell), and expand the submodules:
-
-**NOTE**: Do not use the GitHub generated `Source Code.zip` and `Source Code.tar.gz` files from the releases page - they are not Git repositories and are missing submodules.
-
-**NOTE**: On Windows you MUST clone straight into `C:\\`, or the git clone and submodule update will fail due to file path lengths.
-
-```
-git clone https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder
-cd bosh-windows-stemcell-builder
-git checkout <DESIRED_STEMCELL_VERSION_TAG>
-git submodule update --init --recursive
-gem install bundler
-bundle install
-rake package:psmodules
-```
 
 ## Step 3: Install BOSH PowerShell Modules
 
-- Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM (Note: If you are running Workstation or Fustion, you can just drag and drop files into the VM window if you have installed VMware tools in your VM.)
-- Unzip the zip file and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
+- Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM (Note: If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools in your VM.)
+- Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 
 **Note:** Depending on the ISO you installed Windows from, you may need to run commands from BOSH PSModules by specifying an explicit execution policy, like this:
 
@@ -145,30 +136,39 @@ where `<cmdlet>` is the command you need to run. For example, `powershell -Execu
 
 ## Step 4: Install Cloud Foundry Diego Cell requirements
 
-- On your Windows VM, start `powershell` and run `Install-CFFeatures2012`. 
-- Apply the recommended ingress and service configuration by running `Protect-CFCell` in PowerShell.
+This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks. The [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release) can be used to re-enable these services using a [BOSH runtime config](https://bosh.io/docs/runtime-config.html).
+
+- On your Windows VM, open a PowerShell session and run `Install-CFFeatures2012`.
+- Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
-### Optional Install OpenSSH
+### Optional: Install OpenSSH
+
+The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
 - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
 - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
+Use the [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release) to enable the SSH service with the `enable_ssh` job.
+
 
 ## Step 5: Download and Install the BOSH Agent
 
-Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
+The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
 
-Or, if you really need to build from source, follow the steps below. (Requires [Golang](https://golang.org/dl/) Latest 1.8.x compiler and [Ruby](https://www.ruby-lang.org/en/downloads/) version 2.3.x.) On your host (NOT in the VM for your stemcell), run `rake package:agent`
-
+- Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 - Transfer `agent.zip` to your Windows VM.
 - On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
+
+For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
 
 ## Step 6: Optimize and Compress Disk
 
-Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit encoded into the BOSH director. In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
+Windows Server 2012R2 stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director. (They're also rather unwieldy to manage.)
+
+In order to reduce the stemcell size so you don't have to change this limit (through the nginx config on the director), you can run the following PowerShell modules:
 
 - `Optimize-Disk` - Runs `dism` to clear unnecessary files.
 - `Compress-Disk` - Defragments and "zeroes out" the disk.
@@ -180,7 +180,7 @@ Note that these functions may require an OS restart to complete.
 
 This step "syspreps" the system and applies the recommended local security policy. This helps ensure the up-time and the secure operations of the stemcell's VMs, especially when deployed on Cloud Foundry. (One notable behavior this sets is to disable Windows Automatic Updates, which tends to restart the OS. When this occurs, BOSH will attempt to recreate the VM.)
 
-- Download [lgpo.exe](https://msdnshared.blob.core.windows.net/media/2016/09/LGPOv2-PRE-RELEASE.zip) to the Windows VM you are provisioning and save `lgpo.exe` to `C:\Windows\lgpo.exe`
+- Download [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) to the Windows VM you are provisioning and save `lgpo.exe` to `C:\Windows\lgpo.exe`
 - Run the following powershell command
 
 ```
@@ -212,12 +212,12 @@ Find the .VMDK file associated with the VM you just powered off in Step 7.
 ### vCenter
 
 - Right-click the VM and select "Template -> Export to OVF Template".
-- Download the OVA locally (you do not need to include files in the floppy or CD Drive). You can also download the standalone vSphere client and click "File -> Export -> Export OVF Template".
+- Download the OVA to your workstation. (You do not need to include files in the floppy or CD Drive.) You can also download the standalone vSphere client and click "File -> Export -> Export OVF Template".
 - Rename the OVA you download to have a `.tar` extension. The VMDK file will be in this tar archive.
 
 ### Fusion and Worktation
 
-- The default directory for VM disk images is in `Documents` in your home directory. For example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on windows.
+- The default directory for VM disk images is in `Documents` in your home directory. For example `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk` on Unix or `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk` on Windows.
 - Locate the VMDK for the VM you created and take note of its location.
 
 
