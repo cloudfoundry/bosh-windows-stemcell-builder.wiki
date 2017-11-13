@@ -214,9 +214,11 @@ Note that these functions may require an OS restart to complete.
 
 ## Step 7: Sysprep and Applying Security Policies
 
-This step "syspreps" the system and applies the recommended local security policy. This helps ensure the up-time and the secure operations of the stemcell's VMs, especially when deployed on Cloud Foundry.
+This step "syspreps" the system, which ensures each BOSH VM has a unique identity and applies the appropriate startup configuration at boot time.
 
-One notable behavior this sets is to disable services that could cause restarts, like Windows Automatic Updates. OS restarts are not supported on BOSH-deployed Windows VMs, as the BOSH director will "resurrect" (i.e. destroy and repave) the VM.
+The included policies help ensure the up-time and the secure operations of the stemcell's VMs, especially when deployed on Cloud Foundry.
+
+One notable behavior this sets is to disable services that could cause restarts, like Windows Automatic Updates. OS restarts are not supported on BOSH-deployed Windows VMs, and the BOSH director will "resurrect" (i.e. destroy and repave) the VM.
 
 - Copy [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) to the Windows VM at location `C:\Windows\lgpo.exe`
 - Run the following command in PowerShell:
@@ -226,9 +228,9 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 ```
 
 - This will power off the VM.
-- Do not turn the VM back on before exporting.
+- Do not turn the VM back on before exporting in Step 8 below.
 
-### Notes
+### Notes about Invoke-Sysprep
 
 **Arguments:** If you are using a volume licensed copy of Windows, you do not need to provide `-ProductKey <PRODUCT_KEY>`, as activation typically occurs via a KMS server. The `OWNER` and `ORGANIZATION` flags are always optional. Set them if your organization requires it.
 
