@@ -1,6 +1,6 @@
 ## Introduction
 
-These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2. For Windows Server 2016, please see [this wiki page](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-Windows-2016-vSphere-Stemcell-by-Hand).
+These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2. For Windows Server 2016, please see [this wiki page](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-Windows-2016-vSphere-Stemcell-by-Hand). BOSH does not support Windows 2012 or earlier.
 
 Using VMware Workstation, VMware Fusion, or vCenter, you can install the BOSH dependencies on a Windows VM and then create a `.tgz` file that can be uploaded to a BOSH director and used with Cloud Foundry.
 
@@ -26,11 +26,11 @@ You can determine if your image needs updates by creating a VM with the image an
 
 You will need:
 
-* [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * Windows Server 2012R2 ISO from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account.
+* [ovftool](https://www.vmware.com/support/developer/ovf/). Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
-* [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319)
+* [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 
 
 ## Step 1: Create a base VM for the stemcell
@@ -48,71 +48,105 @@ To ensure you don't run into disk size problems, especially on Cloud Foundry, we
 
 ### Setup in VMware Fusion:
 
-1. File => New
-1. Select Installation Method: Create a custom virtual machine
-1. Choose Operating System: Microsoft Windows => Windows Server 2012
-1. Choose a Virtual Disk: Create a new virtual disk.
-1. Select `Customize Settings`. Save the VM before continuing (any name will do)
-1. A "Settings" window will pop up for your new VM. Click `CD/DVD` and do the following:
+Create the virtual machine.
+
+- File => New
+- Select Installation Method: Create a custom virtual machine
+- Choose Operating System: Microsoft Windows => Windows Server 2012
+- Choose a Virtual Disk: Create a new virtual disk.
+
+Customize the VM.
+
+- Select "Customize Settings." Save the VM before continuing and pick a name for your reference.
+- A "Settings" window will pop up for your new VM. Click CD/DVD and do the following:
   - Check the box 'Connect CD/DVD Drive'
   - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base ISO.
-1. Click the hard disk settings:
+- Click the hard disk settings:
   - Set the Disk Size to 128GB+
   - Click "Advanced options"
-  - Uncheck the box "Split into multiple files" and click apply changes.
-1. Start the VM. Go through the Windows installation process if necessary, selecting "Windows Server 2012 Standard with a GUI."
-1. Install VMware Tools (in Fusion, you can do this easily from the menu bar with "Virtual Machine" => "Install VMWare Tools", then following install instructions. Restart the VM as required to finish the install.
+  - Uncheck the box "Split into multiple files" and click "Apply changes."
+
+Install Windows Server.
+
+- Start the VM.
+- Go through the Windows installation process, selecting "Windows Server 2012 Standard with a GUI."
+- Select a password for the Administrator user.
+
+Install VMware Tools.
+
+- Install VMware Tools by navigating in the menu bar to "Virtual Machine" => "Install VMWare Tools"
+- Follow the installer's instructions.
+- Restart the VM as required to finish the install.
 
 
-### Setup in VMware Workstation:
+### Setup in VMware Workstation (v12 Pro or later):
 
-- Install VMWare workstation (> version 12 Pro)
-- Create a new Virtual Machine
-  - Custom Advanced
-  - Select Workstation 9.x Compatibility
-  - Select "I will install operating system later"
-  - Select "Windows 2012" as the version
-  - Choose a name for the image
-  - Adjust the appropriate number of cores and processors
-  - Adjust the appropriate memory
-  - Select the correct Network Type (NAT)
-  - LSI logic SAS Contoller Type
-  - SCSI Disk Type
-  - Create a new virtual disk
-  - Adjust the size to 128GB+ and specify to store the virtual disk as a single file
-  - Before finishing, select Customize Hardware:
-    - Select New CD/DVD
-    - Select "Use ISO Image file" and browse for the correct ISO
-- Power on the new VM and install Windows
-  - Select server with GUI
-  - Select custom installation
-  - Follow along the installation process, and add select a password for Administrator user
-- After the VM has started successfully, right-click the machine name in Workstation and Install VMware Tools. Restart the VM as required to finish the install.
+Create the virtual machine.
+
+- Custom Advanced
+- Select Workstation 9.x Compatibility
+- Select "I will install operating system later"
+
+Customize the VM.
+
+- Select "Windows 2012" as the version.
+- Choose a name for the image.
+- Adjust the number of cores and amount of memory for this session. (This will not affect the BOSH-deployed VMs.)
+- Select NAT network type.
+- Select LSI logic SAS controller type.
+- Select SCSI disk type.
+- Create a new virtual disk.
+- Specify a size of 128GB+ and to store the virtual disk as a single file.
+- Select "Customize Hardware" and do the following:
+  - Select new CD/DVD.
+  - Select "Use ISO Image file" and browse for the correct ISO.
+
+Install Windows Server.
+
+- Start the VM.
+- Select "Server with GUI."
+- Select "Custom installation."
+- Follow along the installation process, selecting a password for Administrator user.
+
+Install VMware Tools.
+
+- After the VM has started successfully, right-click the machine name in Workstation and click Install VMware Tools.
+- Restart the VM as required to finish the install.
 
 
 ### Setup in vCenter:
 
-- Upload the ISO to your datastore.
-  - Click "Storage" in the front vCenter menu.
-  - Choose a datastore and click on (or create) the directory where you want the ISO.
-  - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
+Upload the Windows ISO to your datastore.
 
-Create a new virtual machine (if you are using an existing template, select the creation type `Deploy from template` and select a template):
+- Click "Storage" in the front vCenter menu.
+- Choose a datastore and click on (or create) the directory where you want the ISO.
+- Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
 
-- In `Select compatibility` ensure that you choose `ESXi 5.5 and later`
-- Select Windows as `Guest OS Family` and Microsoft Windows Server 2012 as `Guest OS version`
-- In `Customize hardware`
-    - Under New Hard disk, _ensure it has a size of 128GB or greater._
-    - Under `New CD\DVD Drive`
-      - Select `Datastore ISO File`
-      - Expand the menu and select `Connect At Power On`
-      - Click `Browse` and select the ISO you uploaded to your datastore
-      - Select `IDE` as the Virtual Device Node
-- After creating VM, click Power On in the `Actions` tab for your VM, then install Windows:
-  - Select server with GUI
-  - Select custom installation
-  - Follow along the installation process, and add select a password for Administrator user
-- In the vCenter web client, "Install VMware Tools" in the VM `Summary` tab. Restart the VM as required to finish the install.
+Create and customize a new virtual machine.
+
+- If you are using an existing template, select the creation type "Deploy from template" and select a template.
+- In "Select compatibility," ensure that you choose "ESXi 5.5 and later".
+- For "Guest OS Family," select "Windows."
+- For "Guest OS version," select "Microsoft Windows Server 2012"
+- In "Customize hardware":
+  - Under New Hard disk, _ensure it has a size of 128GB or greater._
+  - Under "New CD\\DVD Drive":
+    - Select "Datastore ISO File"
+    - Expand the menu and select "Connect At Power On"
+    - Click "Browse" and select the ISO you uploaded to your datastore
+    - For "Virtual Device Node", select "IDE."
+
+Install Windows Server.
+
+- After creating VM, click "Power On" in the "Actions" tab for your VM.
+- Select "Server with GUI."
+- Select "Custom installation."
+- Follow along the installation process, and add select a password for the Administrator user.
+
+Install VMware Tools.
+
+- In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
+- Restart the VM as required to finish the install.
 
 
 ## Step 2: Download BOSH PowerShell modules
