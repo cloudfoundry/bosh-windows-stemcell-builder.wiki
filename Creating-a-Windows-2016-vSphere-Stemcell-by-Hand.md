@@ -2,7 +2,10 @@
 
 Follow step #1 from [Windows 2012 vSphere stemcell](Creating-a-vSphere-Stemcell-by-Hand) docs to create a VM and install from a Windows 2016 ISO.
 
-NOTE: Select "Windows 2012" as your OS so that you can use hardware version 9.
+**IMPORTANT NOTES**
+
+* You must ensure that the VM uses hardware version 10 or greater, or Windows 2016 will not boot.
+* It is recommended to manually install BOTH x64 and x86 patches from https://www.microsoft.com/en-us/download/details.aspx?id=26368
 
 ## Package BOSH PSModules, Install BOSH PSModules, Build & Install Agent
 
