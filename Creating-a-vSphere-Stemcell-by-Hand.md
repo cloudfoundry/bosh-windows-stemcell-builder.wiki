@@ -172,7 +172,7 @@ For building these packages from source, [see this guide](https://github.com/clo
 
 ## Step 4: Install Cloud Foundry Diego Cell requirements
 
-This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks. The [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release) can be used to re-enable these services using a [BOSH runtime config](https://bosh.io/docs/runtime-config.html).
+This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks.
 
 - On your Windows VM, open a PowerShell session and run `Install-CFFeatures2012`.
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
@@ -180,13 +180,13 @@ This step installs the Windows features necessary for the most common operation 
 
 ### Optional: Install OpenSSH
 
-The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
+The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later configured during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
 - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
 - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
-Use the [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release) to enable the SSH service with the `enable_ssh` job.
+In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
 
 
 ## Step 5: Optimize and Compress the Disk
