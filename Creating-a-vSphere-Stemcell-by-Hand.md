@@ -29,7 +29,7 @@ You will need:
 * Windows Server 2012R2 ISO from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account.
 * [ovftool](https://www.vmware.com/support/developer/ovf/). Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
-* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
+* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell version 1200.10+ requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 
 ### Setting the Disk Size to 128GB+
@@ -279,7 +279,7 @@ Find the .VMDK file associated with the VM you just powered off in Step 7.
 
 This final step typically takes about 10-20 minutes to complete.
 
-- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility
+- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility. **Note:** stemcell version 1200.10+ requires stembuild version 0.13+.
 - Place the `stembuild` executable in your path.
 - Make note of the path to the VMDK from step 8 and the version of the stemcell you're building.
 - Build the stemcell with the following command:
