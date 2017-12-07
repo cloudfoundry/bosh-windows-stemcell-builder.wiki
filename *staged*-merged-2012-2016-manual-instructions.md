@@ -1,6 +1,6 @@
 # Introduction
 
-These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2 or Windows Server 2016, build 1709. BOSH does not support any other Windows versions.
+These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2 or Windows Server 2016 (1709). BOSH does not support any other Windows versions.
 
 In order to create a vSphere stemcell by hand, you must first begin with an ISO or other VM image.
 This document describes using VMware Workstation, VMware Fusion, and vCenter to install the BOSH
