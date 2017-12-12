@@ -186,7 +186,7 @@ The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH d
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
 - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
-In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
+In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [Windows Utilities Release](https://github.com/cloudfoundry-incubator/windows-utilities-release).
 
 
 ## Step 5: Optimize and Compress the Disk
