@@ -182,7 +182,7 @@ This step installs the Windows features necessary for the most common operation 
 
 The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later configured during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
-- Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.19.0 or greater.
+- Download `OpenSSH-Win64.zip` from [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/releases). Use release v0.0.22.0.
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
 - Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
@@ -301,3 +301,4 @@ The stemcell is ready for use.
 
 - Disks should be created at a large size until BOSH Windows supports ephemeral/persistent disks. We recommend 128GB or greater.
 - There is a known issue using special characters in the password during the sysrep step. We recommend only using the "!" as a special character until this issue is resolved.
+- There is a known issue with Win32-OpenSSH Release v0.0.24.0 
