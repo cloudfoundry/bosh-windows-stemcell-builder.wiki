@@ -48,7 +48,7 @@ Depending on the ISO you use, you may need to run the PowerShell commands in thi
 
     powershell -ExecutionPolicy Bypass -Command <cmdlet>
 
-where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
+where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures`.
 
 
 ## Step 1: Create a base VM for the stemcell
