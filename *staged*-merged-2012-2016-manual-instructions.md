@@ -192,7 +192,9 @@ where `<cmdlet>` is the command you need to run. For example, `powershell -Execu
 
 This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks.
 
-- On your Windows VM, start `powershell`, and run `Install-CFFeatures2012` for Windows2012R2 or `Install-CFFeatures2016` for Windows 2016 (1709). 
+- On your Windows VM, start `powershell`, and
+  - **For Windows2012R2**: run `Install-CFFeatures2012`
+  - **For Windows 2016 (1709)**: run `Install-CFFeatures2016`
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
