@@ -68,7 +68,7 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
       - Click "Advanced options"
       - Uncheck the box "Split into multiple files."
     - Click "Apply changes."
-    - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot.
+    - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot. For Windows 2012R2 we recommend hardware version 9.
 1. Install Windows Server.
     - Start the VM.
     - For Windows 2016 (1709): Select Windows Server Standard
@@ -131,7 +131,7 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
         - Expand the menu and select "Connect At Power On"
         - Click "Browse" and select the ISO you uploaded to your datastore
         - For "Virtual Device Node", select "IDE."
-    - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot.
+    - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot. For Windows 2012R2 we recommend hardware version 9.
 1. Install Windows Server.
     - After creating VM, click "Power On" in the "Actions" tab for your VM.
     - For Windows 2016 (1709): Select Windows Server Standard
