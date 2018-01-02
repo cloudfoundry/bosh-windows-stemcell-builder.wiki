@@ -29,7 +29,7 @@ You can determine if your image needs updates by creating a VM with the image an
 
 You will need:
 
-* Windows Server 2012R2 ISO, or Windows 2016 1709, from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
+* Windows Server 2012R2 ISO, or Windows 2016 (1709), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account.
 * [ovftool](https://www.vmware.com/support/developer/ovf/). Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
@@ -71,26 +71,26 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
     - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot. For Windows 2012R2 we recommend hardware version 9.
 1. Install Windows Server.
     - Start the VM.
-    - For Windows 2016 (1709): Select Windows Server Standard
-    - For Windows2012R2: Select server with GUI
+    - **For Windows 2016 (1709)**: Select Windows Server Standard
+    - **For Windows2012R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 1. Install VMware Tools.
     - Install VMware Tools by navigating in the menu bar to "Virtual Machine" => "Install VMWare Tools"
-    - For Windows 2012R2 the installer should pop up automatically.
-    - For Windows 2016 (1709): Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows 2012R2**: the installer should pop up automatically.
+    - **For Windows 2016 (1709)**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ### Setup in VMware Workstation (requires v12 Pro or later):
 
 1. Create the virtual machine.
     - Custom Advanced
-    - For Windows2012R2: Select Worksation 9.x Compatibility
-    - For Windows 2016 (1709): Select Workstation 10.x Compatibility
+    - **For Windows2012R2**: Select Worksation 9.x Compatibility
+    - **For Windows 2016 (1709)**: Select Workstation 10.x Compatibility
     - Select "I will install operating system later"
 1. Customize the VM.
-    - For Windows 2012R2: Select the Windows version 2012
-    - For Windows 2016 (1709): Select the Windows version 2016
+    - **For Windows 2012R2**: Select the Windows version 2012
+    - **For Windows 2016 (1709)**: Select the Windows version 2016
     - Choose a name for the image.
     - Adjust the number of cores and amount of memory for this session. (This will not affect the BOSH-deployed VMs.)
     - Select NAT network type.
@@ -103,14 +103,14 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
       - Select "Use ISO Image file" and browse for the correct ISO.
 1. Install Windows Server.
     - Start the VM.
-    - For Windows 2016 (1709): Select Windows Server Standard
-    - For Windows2012R2: Select server with GUI
+    - **For Windows 2016 (1709)**: Select Windows Server Standard
+    - **For Windows2012R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 1. Install VMware Tools.
     - After the VM has started successfully, right-click the machine name in Workstation and click Install VMware Tools.
-    - For Windows 2012R2 the installer should pop up automatically.
-    - For Windows 2016 (1709): Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows 2012R2**: the installer should pop up automatically.
+    - **For Windows 2016 (1709)**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ### Setup in vCenter:
@@ -134,14 +134,14 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
     - **Important** For Windows 2016, you must ensure that the VM uses hardware version 10 or greater, or it will not boot. For Windows 2012R2 we recommend hardware version 9.
 1. Install Windows Server.
     - After creating VM, click "Power On" in the "Actions" tab for your VM.
-    - For Windows 2016 (1709): Select Windows Server Standard
-    - For Windows2012R2: Select server with GUI
+    - **For Windows 2016 (1709)**: Select Windows Server Standard
+    - **For Windows2012R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 1. Install VMware Tools.
     - In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
-    - For Windows 2012R2 the installer should pop up automatically.
-    - For Windows 2016 (1709): Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows 2012R2**: the installer should pop up automatically.
+    - **For Windows 2016 (1709)**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ## Step 2: Download BOSH PowerShell modules
@@ -175,7 +175,7 @@ Usage: `Unzip -ZipFile {{PATH_TO_ZIP}} -OutPath {{ABSOLUTE_OUTPUT_PATH}}`
 
 - Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM
 - If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
-- For Windows 2016 (1709), you may want to use folder sharing to move the BOSH PSModules to your VM.
+- **For Windows 2016 (1709)**: you may want to use folder sharing to move the BOSH PSModules to your VM.
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 
 
