@@ -46,8 +46,6 @@ Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of t
 
 These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
 
-NOTE: For both 2012 and 2016 stemcells select "Windows 2012" as your OS so that you can use hardware version 9.
-
 ### Disk Size to 128GB+
 
 Currently, BOSH Windows does not yet support ephemeral and persistent disks. Without this feature, Windows VMs on vSphere are created reflecting the size of the original virtual disk used to build the stemcell, regardless of what is specified in the deployment manifest.
