@@ -293,10 +293,12 @@ This final step typically takes about 10-20 minutes to complete.
 - Build the stemcell with the following command:
 
 ```
-stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version <YOUR_VERSION_HERE>
+stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version <YOUR_VERSION_HERE> -os <YOUR_OS>
 ```
 
 Make sure you specify the version of the packages you downloaded in the `-version` flag. For example, if you downloaded the `1200.7` release, then specify that in the option.
+
+**For Windows 2016 (1709)**: you must specify `2016` for the os.
 
 `stembuild` will create the stemcell in the directory you execute it in.
 
