@@ -73,6 +73,7 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
       - In Camera:
         - Click "Remove Camera"
       - In Compatibility:
+        - Click "Advanced options"
         - From "Use Hardware Version", select 10
         - Click "Apply"
 1. Install Windows Server.
