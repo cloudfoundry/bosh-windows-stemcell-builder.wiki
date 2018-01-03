@@ -182,7 +182,7 @@ This step installs the Windows features necessary for the most common operation 
 
 - On your Windows VM, start `powershell`, and
   - **For Windows2012R2**: run `Install-CFFeatures2012`
-  - **For Windows 2016 (1709)**: run `Install-CFFeatures2016`
+  - **For Windows 2016 (1709)**: run `Install-CFFeatures2016`. The machine will restart automatically.
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
