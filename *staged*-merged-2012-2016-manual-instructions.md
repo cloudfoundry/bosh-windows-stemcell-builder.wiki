@@ -55,22 +55,26 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
 ### Setup in VMware Fusion:
 1. Create the virtual machine.
     - File => New
-    - Select Installation Method: Create a custom virtual machine
+    - Select the Installation Method: Create a custom virtual machine
     - Choose Operating System: Microsoft Windows => `Windows Server 2012`, or `Windows Server 2016`
     - Choose a Virtual Disk: Create a new virtual disk.
 1. Customize the VM.
     - Select "Customize Settings." Save the VM before continuing and pick a name for your reference.
-    - A "Settings" window will pop up for your new VM. Click CD/DVD and do the following:
+    - A "Settings" window will pop up for your new VM
+    - In CD/DVD:
       - Check the box 'Connect CD/DVD Drive'
       - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base ISO.
-    - Click the hard disk settings:
+    - In Hard Disk:
       - Set the Disk Size to 128GB+
       - Click "Advanced options"
       - Uncheck the box "Split into multiple files."
-    - Click "Apply changes."
-XXX
+      - Click "Apply"
     - **For Windows 2016 (1709)**: Use hardware version 10
-    - **For Windows2012R2**: Use hardware version 9
+      - In Camera:
+        - Click "Remove Camera"
+      - In Compatibility:
+        - From "Use Hardware Version", select 10
+        - Click "Apply"
 1. Install Windows Server.
     - Start the VM.
     - **For Windows 2016 (1709)**: Select Windows Server Standard
