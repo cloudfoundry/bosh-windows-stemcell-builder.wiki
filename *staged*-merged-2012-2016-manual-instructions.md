@@ -159,34 +159,13 @@ Download the **bosh-psmodules.zip** for your target stemcell version [here](http
 
 For building these packages from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
-
-
 ## Step 3: Install BOSH PowerShell Modules
 
-### For 2016 Stemcells
-
-First load powershell, then define the unzip function:
-
-```
-function Unzip {
-    param([string]$ZipFile, [string]$OutPath)
-
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [System.IO.Compression.ZipFile]::ExtractToDirectory($ZipFile, $OutPath)
-
-    Remove-Item -Path $ZipFile -Force
-}
-```
-
-Usage: `Unzip -ZipFile {{PATH_TO_ZIP}} -OutPath {{ABSOLUTE_OUTPUT_PATH}}` 
-
-### For All Stemcells
-
 - Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM
-- If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
 - **For Windows 2016 (1709)**: you may want to use folder sharing to move the BOSH PSModules to your VM.
+- If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
-
+- **For Windows 2016 (1709)**: you can use `Expand-Archive` in PowerShell
 
 ## Note For Remaining Steps
 
