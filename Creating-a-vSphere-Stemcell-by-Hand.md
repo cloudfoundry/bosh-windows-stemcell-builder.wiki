@@ -4,7 +4,13 @@ Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (Janu
 
 http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898
 
-`.msu` patchfiles can be applied by running from the command line, e.g., `wusa.exe C:\patch-file.msu`. This patch also requires a reboot to complete.
+`.msu` patchfiles can be applied by running from the command line, e.g.,
+
+```
+wusa.exe C:\patch-file.msu
+```
+
+This patch also requires a reboot to complete.
 
 ## Introduction
 
