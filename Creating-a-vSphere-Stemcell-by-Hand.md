@@ -1,3 +1,11 @@
+## Note for "Meltdown" Security Patch
+
+Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (January 9th, 2018), after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded at:
+
+http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898
+
+`.msu` patchfiles can be applied by running from the command line, e.g., `wusa.exe C:\patch-file.msu`. This patch also requires a reboot to complete.
+
 ## Introduction
 
 These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2. For Windows Server 2016, please see [this wiki page](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Creating-a-Windows-2016-vSphere-Stemcell-by-Hand). BOSH does not support Windows 2012 or earlier.
