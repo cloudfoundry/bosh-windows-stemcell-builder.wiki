@@ -1,8 +1,8 @@
 ## Note for "Meltdown" Security Patch
 
-Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (January 9th, 2018), after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded at:
+Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (January 9th, 2018), after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
 
-http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898
+**Note** See Microsoft's Known Issues pertaining to [KB4056898](https://support.microsoft.com/en-gb/help/4056898) prior to installing the patch.
 
 `.msu` patchfiles can be applied by running from the command line, e.g.,
 
