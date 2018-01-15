@@ -7,6 +7,28 @@ This document describes using VMware Workstation, VMware Fusion, and vCenter to 
 dependencies and then create a `.tgz` file that can be uploaded to your BOSH director and used
 with Cloud Foundry.
 
+## Note for "Meltdown" Security Patch
+2			2	
+3	These instructions describe how to build a BOSH stemcell based on Windows Server 2012R2 or Windows Server 2016 (1709). BOSH does not support any other Windows versions.	
+3	Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (January 9th, 2018), after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898).
+4			4	
+5	In order to create a vSphere stemcell by hand, you must first begin with an ISO or other VM image.	
+5	**Note** See Microsoft's Known Issues pertaining to [KB4056898](https://support.microsoft.com/en-gb/help/4056898) prior to installing the patch.
+6	This document describes using VMware Workstation, VMware Fusion, and vCenter to install the BOSH			
+7	dependencies and then create a `.tgz` file that can be uploaded to your BOSH director and used			
+8	with Cloud Foundry.			
+9			6	
+10	### Quick overview	
+7	`.msu` patchfiles can be applied by running from the command line, e.g.,
+11			8	
+9	```
+10	wusa.exe C:\patch-file.msu
+11	```
+12	
+13	Please follow Microsoft's instructions for **enabling** and testing the protections provided by the patch [here](https://support.microsoft.com/en-gb/help/4072698/windows-server-guidance-to-protect-against-the-speculative-execution]).
+14	
+15	This patch also requires a reboot to complete.
+
 ### Quick overview
 
 1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
