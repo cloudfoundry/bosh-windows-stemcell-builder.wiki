@@ -196,7 +196,7 @@ where `<cmdlet>` is the command you need to run. For example, `powershell -Execu
 
 This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks.
 
-- On your Windows VM, start `powershell`, and
+- On your Windows VM, start `PowerShell`, and
   - **For Windows2012R2**: run `Install-CFFeatures2012`
   - **For Windows 2016 (1709)**: run `Install-CFFeatures2016`. The machine will restart automatically.
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
@@ -208,7 +208,7 @@ The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH d
 
 - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH v0.0.22.0](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/v0.0.22.0).
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
-- Run the following powershell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
+- Run the following PowerShell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
 In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
 
@@ -231,7 +231,7 @@ The BOSH Agent is the core component used to communicate with the BOSH director 
 
 - Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 - Transfer `agent.zip` to your Windows VM.
-- On your Windows VM, start `powershell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
+- On your Windows VM, start `PowerShell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
 
 For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
