@@ -95,7 +95,7 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
 1. Install Windows Server.
     - Start the VM.
     - **For Windows 2016 (1709)**: Select Windows Server Standard
-    - **For Windows2012R2**: Select server with GUI
+    - **For Windows2012R2**: Select Server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 1. Install VMware Tools.
