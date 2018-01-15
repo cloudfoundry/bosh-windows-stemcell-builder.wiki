@@ -260,6 +260,8 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 
 **Arguments:** If you are using a volume licensed copy of Windows, you do not need to provide `-ProductKey <PRODUCT_KEY>`, as activation typically occurs via a KMS server. The `OWNER` and `ORGANIZATION` flags are always optional. Set them if your organization requires it.
 
+**Known issue regarding passwords:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a known issue that will be fixed in future versions.
+
 **PowerShell tip:** If you are invoking this sysprep command by specifying an execution policy, i.e.
 
     powershell -ExecutionPolicy Bypass -Command Invoke-Sysprep...
