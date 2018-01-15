@@ -23,7 +23,7 @@ Please follow Microsoft's instructions for **enabling** and testing the protecti
 
 This patch also requires a reboot to complete.
 
-### Quick overview
+## Quick overview
 
 1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
 2. Install Windows Updates (8+ hours)
