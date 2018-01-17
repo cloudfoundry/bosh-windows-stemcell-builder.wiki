@@ -19,7 +19,7 @@ Until Windows 2012R2 update channels contain a Meltdown patch next Tuesday (Janu
 wusa.exe C:\patch-file.msu
 ```
 
-Please follow Microsoft's instructions for **enabling** and testing the protections provided by the patch [here](https://support.microsoft.com/en-gb/help/4072698/windows-server-guidance-to-protect-against-the-speculative-execution]).
+**Please** follow Microsoft's instructions for **enabling** and **testing** the protections provided by the patch [here](https://support.microsoft.com/en-gb/help/4072698/windows-server-guidance-to-protect-against-the-speculative-execution]).
 
 This patch also requires a reboot to complete.
 
