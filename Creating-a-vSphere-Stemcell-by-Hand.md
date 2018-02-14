@@ -62,7 +62,7 @@ You will need:
 
 * Windows Server 2012R2 ISO, or Windows 2016 (1709), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * VMware Workstation, or VMware Fusion, or access to a vSphere account.
-* [ovftool](https://www.vmware.com/support/developer/ovf/). Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
+* [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 
@@ -195,6 +195,7 @@ For building these packages from source, [see this guide](https://github.com/clo
 - Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM
 - **For Windows 2016 (1709)**: you may want to use folder sharing to move the BOSH PSModules to your VM.
 - If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
+- Start "Powershell" in the Windows VM and run `Unblock-File <path-to-bosh-psmodules.zip>` where `<path-to-bosh-psmodules.zip>` is the full path to the location you put the **bosh-psmodules.zip** file in your Windows VM.
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 - **For Windows 2016 (1709)**: you can use `Expand-Archive` in PowerShell
 
@@ -217,18 +218,34 @@ This step installs the Windows features necessary for the most common operation 
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
+## Step 5: Download and Install the BOSH Agent
+
+The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
+
+- Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
+- Transfer `agent.zip` to your Windows VM.
+- On your Windows VM, start `PowerShell`:
+  - Run `Unblock-File <path-to-agent.zip>` where `<path-to-agent.zip>` is the full path to the location you put the **agent.zip** file in your Windows VM.
+  - Run `Install-Agent -IaaS vsphere -agentZipPath <path-to-agent.zip>` where `<path-to-agent.zip>` is the full path to the location you put the **agent.zip** file in your Windows VM.
+
+For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
+
 ### Optional: Install OpenSSH
 
 The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later configured during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
 - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH v0.0.22.0](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/v0.0.22.0).
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
+- Run `Unblock-File 'C:\provision\OpenSSH-Win64.zip'`.
 - Run the following PowerShell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
 In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
 
+## Step 6: Windows Update
 
-## Step 5: Optimize and Compress the Disk (optional)
+After installing the features above, run Windows Update to make sure that any fixes that apply to those features are applied to the Windows VM.
+
+## Step 7: Optimize and Compress the Disk (optional)
 
 Windows Server stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director (they're also rather unwieldy to manage).
 
@@ -239,19 +256,7 @@ In order to reduce the stemcell size so you don't have to change this limit (thr
   - `Optimize-Disk` - Runs `dism` to clear unnecessary files.
   - `Compress-Disk` - Defragments and "zeroes out" the disk.
 
-
-## Step 6: Download and Install the BOSH Agent
-
-The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
-
-- Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
-- Transfer `agent.zip` to your Windows VM.
-- On your Windows VM, start `PowerShell` and run `Install-Agent -IaaS vsphere -agentZipPath <PATH_TO_agent.zip>`
-
-For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
-
-
-## Step 7: Sysprep and Applying Security Policies (optional but highly recommended)
+## Step 8: Sysprep and Applying Security Policies (optional but highly recommended)
 
 **NOTE** Security Policies currently only supported for Windows 2012R2
 
@@ -275,7 +280,7 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 
 **Arguments:** If you are using a volume licensed copy of Windows, you do not need to provide `-ProductKey <PRODUCT_KEY>`, as activation typically occurs via a KMS server. The `OWNER` and `ORGANIZATION` flags are always optional. Set them if your organization requires it.
 
-**Known issue regarding passwords:** Do not use any special character in the password other than '!'. For example, "Example12!" is fine, but not "Example#12". This is a known issue that will be fixed in future versions.
+**Known issue regarding passwords:** Do not use any special character in the password other than "!". For example, "Example12!" is fine, but "Example#12" is not. This is a known issue that will be fixed in future versions.
 
 **PowerShell tip:** If you are invoking this sysprep command by specifying an execution policy, i.e.
 
@@ -298,7 +303,7 @@ To do this, use the `-SkipLGPO` flag when invoking the `Invoke-Sysprep` command.
 The security policies that ship with the stemcell packages are tested with Cloud Foundry. Using your own policies, while possible, may interfere with the operation of Cloud Foundry components.
 
 
-## Step 8: Export the VM's VMDK file
+## Step 9: Export the VM's VMDK file
 
 Find the .VMDK file associated with the VM you just powered off in Step 7.
 
@@ -316,7 +321,7 @@ Find the .VMDK file associated with the VM you just powered off in Step 7.
 - Locate the VMDK for the VM you created and take note of its location.
 
 
-## Step 9: Convert the VMDK to a BOSH Stemcell
+## Step 10: Convert the VMDK to a BOSH Stemcell
 
 This final step typically takes about 10-20 minutes to complete.
 
@@ -344,4 +349,4 @@ The stemcell is ready for use.
 
 - Disks should be created at a large size until BOSH Windows supports ephemeral/persistent disks. We recommend 128GB or greater.
 - There is a known issue using special characters in the password during the sysrep step. We recommend only using the "!" as a special character until this issue is resolved.
-- There is a known issue with Win32-OpenSSH Release v0.0.24.0 
+- There is a known issue with Win32-OpenSSH Release v0.0.24.0
