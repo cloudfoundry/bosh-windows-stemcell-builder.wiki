@@ -21,9 +21,22 @@ Until Windows 2012R2 update channels contain a Meltdown patch, after applying al
 wusa.exe C:\patch-file.msu
 ```
 
-
-
 This patch also requires a reboot to complete.
+
+Windows Server 2016 (1709) should receive this update automatically by running Windows Updates
+
+For both 2012R2 and 2016 (1709), make sure the following registry keys are set to enable meltdown mitigation:
+
+```
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverride /t REG_DWORD /d 0 /f
+
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverrideMask /t REG_DWORD /d 3 /f
+
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization" /v MinVmVersionForCpuBasedMitigations /t REG_SZ /d "1.0" /f
+
+REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca5fe-87d3-4b96-b7fb-a231484277cc /t REG_DWORD /d 0
+
+```
 
 ## Quick overview
 
