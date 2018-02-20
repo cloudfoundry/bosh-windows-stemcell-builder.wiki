@@ -274,7 +274,7 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 ```
 
 - This will power off the VM.
-- Do not turn the VM back on before exporting in Step 8 below.
+- Do not turn the VM back on before exporting in Step 9 below.
 
 ### Notes about Invoke-Sysprep
 
