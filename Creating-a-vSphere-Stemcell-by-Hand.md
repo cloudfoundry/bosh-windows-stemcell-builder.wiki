@@ -205,16 +205,14 @@ Depending on the ISO you use, you may need to run the PowerShell commands in thi
 
     powershell -ExecutionPolicy Bypass -Command <cmdlet>
 
-where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures2012`.
+where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures`.
 
 
 ## Step 4: Install Cloud Foundry Diego Cell requirements
 
 This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks.
 
-- On your Windows VM, start `PowerShell`, and
-  - **For Windows2012R2**: run `Install-CFFeatures2012`
-  - **For Windows 2016 (1709)**: run `Install-CFFeatures2016`. The machine will restart automatically.
+- On your Windows VM, start `PowerShell`, and run `Install-CFFeatures`. The machine will restart automatically.
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
