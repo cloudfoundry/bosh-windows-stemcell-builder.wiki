@@ -156,7 +156,8 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
 1. Upload the Windows ISO to your datastore.
     - Click "Storage" in the front vCenter menu.
     - Choose a datastore and click on (or create) the directory where you want the ISO.
-    - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
+    - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. 
+      - You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
 1. Create and customize a new virtual machine.
     - If you are using an existing template, select the creation type "Deploy from template" and select a template.
     - In "Select compatibility," ensure that you choose "ESXi 5.5 and later".
