@@ -61,10 +61,11 @@ You can determine if your image needs updates by creating a VM with the image an
 You will need:
 
 * Windows Server 2012R2 ISO, or Windows 2016 (1709), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
-* VMware Workstation, or VMware Fusion, or access to a vSphere account.
+* Access to a vSphere account, VMware Workstation, or VMware Fusion. 
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
+* [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
 
 # Stemcell Versions
 
