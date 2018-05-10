@@ -65,7 +65,7 @@ You will need:
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
-* [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
+* Download OpenSSH v0.0.24.0 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
 
 # Stemcell Versions
 
