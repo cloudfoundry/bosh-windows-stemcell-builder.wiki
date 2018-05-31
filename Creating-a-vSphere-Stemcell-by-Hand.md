@@ -40,16 +40,6 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca
 
 ```
 
-## Quick overview
-
-1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
-2. Install Windows Updates (8+ hours)
-3. **Clone** the VM. (Save the original VM to run on updates in the future.)
-4. In the _clone_, install the BOSH Agent and PowerShell modules
-5. Sysprep the VM and export as a VMDK.
-6. Run `stembuild` to convert the VMDK into a stemcell.
-7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
-
 ### About Windows Updates and Producing New Stemcells
 
 This process starts with an operator creating a base Windows VM from a volume-licensed ISO and subsequently maintaining that base template with all Windows recommended security updates, but without the BOSH dependencies.
