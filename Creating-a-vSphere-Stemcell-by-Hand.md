@@ -166,12 +166,7 @@ XXX
 ## Step 2: Install Windows Updates
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). 
 
-## Step 3: Clone the VM. 
-We recommend to clone the VM that has all the Windows updates installed. Please save the original VM so that you can run updates on it in the future. 
-
-## Step 4: Install CF binaries and other required software
-
-### 4.0 Note for "Meltdown" Security Patch
+### 2.0 Note for "Meltdown" Security Patch
 
 Until Windows 2012 R2 update channels contain a Meltdown patch, after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
 
@@ -201,6 +196,12 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization" /v Mi
 REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca5fe-87d3-4b96-b7fb-a231484277cc /t REG_DWORD /d 0
 
 ```
+
+## Step 3: Clone the VM. 
+We recommend to clone the VM that has all the Windows updates installed. Please save the original VM so that you can run updates on it in the future. 
+
+## Step 4: Install CF binaries and other required software
+
 ### 4.1 Download and Install the BOSH PS Modules
 
 For building the BOSH PS Modules from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
