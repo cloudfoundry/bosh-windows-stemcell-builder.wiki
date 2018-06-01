@@ -15,7 +15,7 @@ with Cloud Foundry.
 2. Install Windows Updates (8+ hours)
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
 4. Install CF binaries and other required software
-5. Sysprep the VM
+5. Sysprep the VM and Applying Security Policies
 6. Export the VM's VMDK file
 7. Convert the VMDK into a BOSH stemcell.
 8. Monthly Patch Tuesday Updates
