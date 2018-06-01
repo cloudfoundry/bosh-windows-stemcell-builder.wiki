@@ -47,7 +47,7 @@ You will need:
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v0.0.24.0 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
-* [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases)
+* Download [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target versions
 
 # Stemcell Build Steps
 
@@ -202,9 +202,8 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca
 
 ```
 ### 4.1 Download and Install the BOSH PS Modules
-Download the **bosh-psmodules.zip** for your target stemcell version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
-For building these packages from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
+For building the BOSH PS Modules from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
 - Transfer the `bosh-psmodules.zip` to your Windows VM
 - **For Windows Server version 1709**: you may want to use folder sharing to move the BOSH PSModules to your VM.
@@ -234,7 +233,6 @@ This step installs the Windows features necessary for the most common operation 
 
 The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
 
-- Download the **agent.zip** for your target version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 - Transfer `agent.zip` to your Windows VM.
 - On your Windows VM, start `PowerShell`:
   - Run `Unblock-File <path-to-agent.zip>` where `<path-to-agent.zip>` is the full path to the location you put the **agent.zip** file in your Windows VM.
@@ -244,7 +242,7 @@ For building the BOSH Agent from source, [see this guide](https://github.com/clo
 
 ### 4.5 Install OpenSSH
 
-The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later configured during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
+The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later enabled during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
 - Download `OpenSSH-Win64.zip` from [Win32-OpenSSH v0.0.24.0](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0).
 - Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
