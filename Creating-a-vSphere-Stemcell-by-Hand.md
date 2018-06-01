@@ -61,6 +61,40 @@ Currently, BOSH Windows does not yet support ephemeral and persistent disks. Wit
 
 To ensure you don't run into disk size problems especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
 
+### Setup in vCenter:
+
+1. Upload the Windows ISO to your datastore.
+    - Click "Storage" in the front vCenter menu.
+    - Choose a datastore and click on (or create) the directory where you want the ISO.
+    - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. 
+      - You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
+1. Create and customize a new virtual machine.
+    - If you are using an existing template, select the creation type "Deploy from template" and select a template.
+    - In "Select compatibility," ensure that you choose "ESXi 6.0 and later" if it's 1709, and "ESXi 5.5 and later" if it's 2012R2.
+    - For "Guest OS Family," select "Windows."
+    - For "Guest OS version," select "Microsoft Windows Server 2012" or "Windows Server 2016" (for 1709)
+    - In "Customize hardware":
+      - Under New Hard disk, _ensure it has a size of 128GB or greater._
+      - Under "New CD\\DVD Drive":
+        - Select "Datastore ISO File"
+        - Expand the menu and select "Connect At Power On"
+        - Click "Browse" and select the ISO you uploaded to your datastore
+        - For "Virtual Device Node", select "IDE."
+XXX
+    - **For Windows Server version 1709**: Use hardware version 10
+    - **For Windows Server 2012 R2**: Use hardware version 9
+1. Install Windows Server.
+    - After creating VM, click "Power On" in the "Actions" tab for your VM.
+    - **For Windows Server version 1709**: Select Windows Server Standard
+    - **For Windows Server 2012 R2**: Select server with GUI
+    - Select "Custom installation."
+    - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
+1. Install VMware Tools.
+    - In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
+    - **For Windows Server 2012 R2**: the installer should pop up automatically.
+    - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - Restart the VM as required to finish the install.
+
 ### Setup in VMware Fusion:
 1. Create the virtual machine.
     - File => New
@@ -125,40 +159,6 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 1. Install VMware Tools.
     - After the VM has started successfully, right-click the machine name in Workstation and click Install VMware Tools.
-    - **For Windows Server 2012 R2**: the installer should pop up automatically.
-    - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
-    - Restart the VM as required to finish the install.
-
-### Setup in vCenter:
-
-1. Upload the Windows ISO to your datastore.
-    - Click "Storage" in the front vCenter menu.
-    - Choose a datastore and click on (or create) the directory where you want the ISO.
-    - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. 
-      - You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
-1. Create and customize a new virtual machine.
-    - If you are using an existing template, select the creation type "Deploy from template" and select a template.
-    - In "Select compatibility," ensure that you choose "ESXi 6.0 and later" if it's 1709, and "ESXi 5.5 and later" if it's 2012R2.
-    - For "Guest OS Family," select "Windows."
-    - For "Guest OS version," select "Microsoft Windows Server 2012" or "Windows Server 2016" (for 1709)
-    - In "Customize hardware":
-      - Under New Hard disk, _ensure it has a size of 128GB or greater._
-      - Under "New CD\\DVD Drive":
-        - Select "Datastore ISO File"
-        - Expand the menu and select "Connect At Power On"
-        - Click "Browse" and select the ISO you uploaded to your datastore
-        - For "Virtual Device Node", select "IDE."
-XXX
-    - **For Windows Server version 1709**: Use hardware version 10
-    - **For Windows Server 2012 R2**: Use hardware version 9
-1. Install Windows Server.
-    - After creating VM, click "Power On" in the "Actions" tab for your VM.
-    - **For Windows Server version 1709**: Select Windows Server Standard
-    - **For Windows Server 2012 R2**: Select server with GUI
-    - Select "Custom installation."
-    - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
-1. Install VMware Tools.
-    - In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
