@@ -30,7 +30,7 @@ You can determine if your image needs updates by creating a VM with the image an
 
 ## Stemcell Versions
 
-Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step that packages the stemcell.
+Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step 7 that packages the stemcell.
 
 ## Known Issues
 
@@ -280,7 +280,7 @@ Invoke-Sysprep -IaaS vsphere -NewPassword <NEW_PASSWORD> -ProductKey <PRODUCT_KE
 ```
 
 - This will power off the VM.
-- Do not turn the VM back on before exporting in Step 9 below.
+- Do not turn the VM back on before exporting in Step 6 below.
 
 ### Notes about Invoke-Sysprep
 
@@ -333,7 +333,7 @@ This final step typically takes about 10-20 minutes to complete.
 
 - Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility. **Note:** stemcell version 1200.10+ requires stembuild version 0.13+.
 - Place the `stembuild` executable in your path.
-- Make note of the path to the VMDK from step 8 and the version of the stemcell you're building.
+- Make note of the path to the VMDK from step 6 and the version of the stemcell you're building.
 - Build the stemcell with the following command:
 
 ```
