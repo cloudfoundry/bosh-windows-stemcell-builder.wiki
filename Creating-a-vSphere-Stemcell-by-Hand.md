@@ -19,13 +19,18 @@ with Cloud Foundry.
 6. Run `stembuild` to convert the VMDK into a stemcell.
 7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
 
-### About Windows Updates and Producing New Stemcells
+## About Windows Updates and Producing New Stemcells
 
 This process starts with an operator creating a base Windows VM from a volume-licensed ISO and subsequently maintaining that base template with all Windows recommended security updates, but without the BOSH dependencies.
 
 This VM with security updates will serve as the base for all future stemcells, produced from clones of that base VM. This way, you can build new stemcells without having to run Windows Updates from scratch each time. You can also use a "snapshot" feature to maintain an updated Windows image that does not contain the BOSH dependencies.
 
 You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates, then rebuilding the stemcell _from a clone of that original VM_.
+
+## Stemcell Versions
+
+Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step that packages the stemcell.
+
 
 # Dependencies
 
@@ -38,11 +43,6 @@ You will need:
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v0.0.24.0 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
 * [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases)
-
-# Stemcell Versions
-
-Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step that packages the stemcell.
-
 
 # Stemcell Build Steps
 
