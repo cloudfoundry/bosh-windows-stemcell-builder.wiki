@@ -17,7 +17,7 @@ with Cloud Foundry.
 4. Install CF binaries and other required software
 5. Sysprep the VM and Applying Security Policies
 6. Export the VM's VMDK file
-7. Convert the VMDK into a BOSH stemcell.
+7. Convert the VMDK into a BOSH stemcell
 8. Monthly Patch Tuesday Updates
 
 ## About Windows Updates and Producing New Stemcells
@@ -197,7 +197,7 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca
 
 ```
 
-## Step 3: Clone the VM. 
+## Step 3: Clone the VM
 We recommend to clone the VM that has all the Windows updates installed. Please save the original VM so that you can run updates on it in the future. 
 
 ## Step 4: Install CF binaries and other required software
@@ -245,8 +245,7 @@ For building the BOSH Agent from source, [see this guide](https://github.com/clo
 
 The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later enabled during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
-- Download `OpenSSH-Win64.zip` from [Win32-OpenSSH v0.0.24.0](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0).
-- Save `OpenSSH-Win64.zip` to `C:\provision\OpenSSH-Win64.zip`
+- Transfer `OpenSSH-Win64.zip` to the Windows VM to `C:\provision\OpenSSH-Win64.zip`
 - Run `Unblock-File 'C:\provision\OpenSSH-Win64.zip'`.
 - Run the following PowerShell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
