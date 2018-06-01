@@ -14,10 +14,11 @@ with Cloud Foundry.
 1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
 2. Install Windows Updates (8+ hours)
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
-4. In the _clone_, install the BOSH Agent and PowerShell modules
-5. Sysprep the VM and export as a VMDK.
-6. Run `stembuild` to convert the VMDK into a stemcell.
-7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
+4. Install CF binaries and other required software
+5. Sysprep the VM
+6. Export the VM's VMDK file
+7. Convert the VMDK into a BOSH stemcell.
+8. Monthly Patch Tuesday Updates
 
 ## About Windows Updates and Producing New Stemcells
 
@@ -31,6 +32,10 @@ You can determine if your image needs updates by creating a VM with the image an
 
 Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step that packages the stemcell.
 
+## Known Issues
+
+- Disks should be created at a large size until BOSH Windows supports ephemeral/persistent disks. We recommend 128GB or greater.
+- There is a known issue using special characters in the password during the sysrep step 5. We recommend only using the "!" as a special character until this issue is resolved.
 
 # Dependencies
 
@@ -350,7 +355,3 @@ The stemcell is ready for use in conjunction with your bosh deployment.
 ## Step 8: Monthly Patch Tuesday Updates
 On Patch Tuesday, run Windows Updates on the base image, then repeat steps 3 through 7.
 
-# Known Issues
-
-- Disks should be created at a large size until BOSH Windows supports ephemeral/persistent disks. We recommend 128GB or greater.
-- There is a known issue using special characters in the password during the sysrep step. We recommend only using the "!" as a special character until this issue is resolved.
