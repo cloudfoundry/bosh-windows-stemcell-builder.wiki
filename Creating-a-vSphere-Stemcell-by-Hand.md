@@ -9,36 +9,15 @@ This document describes using VMware Workstation, VMware Fusion, and vCenter to 
 dependencies and then create a `.tgz` file that can be uploaded to your BOSH director and used
 with Cloud Foundry.
 
-## Note for "Meltdown" Security Patch
+## Quick overview
 
-Until Windows 2012 R2 update channels contain a Meltdown patch, after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
-
-**NOTE** 
-* See Microsoft's Known Issues pertaining to [KB4056898](https://support.microsoft.com/en-gb/help/4056898) prior to installing the patch.
-* **Please** follow Microsoft's instructions for **enabling** and **testing** the protections provided by the patch [here](https://support.microsoft.com/en-gb/help/4072698/windows-server-guidance-to-protect-against-the-speculative-execution]).
-
-`.msu` patchfiles can be applied by running from the command line, e.g.,
-
-```
-wusa.exe C:\patch-file.msu
-```
-
-This patch also requires a reboot to complete.
-
-Windows Server version 1709 should receive this update automatically by running Windows Updates
-
-For both 2012R2 and 1709, make sure the following registry keys are set to enable meltdown mitigation:
-
-```
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverride /t REG_DWORD /d 0 /f
-
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverrideMask /t REG_DWORD /d 3 /f
-
-reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization" /v MinVmVersionForCpuBasedMitigations /t REG_SZ /d "1.0" /f
-
-REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca5fe-87d3-4b96-b7fb-a231484277cc /t REG_DWORD /d 0
-
-```
+1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
+2. Install Windows Updates (8+ hours)
+3. **Clone** the VM. (Save the original VM to run on updates in the future.)
+4. In the _clone_, install the BOSH Agent and PowerShell modules
+5. Sysprep the VM and export as a VMDK.
+6. Run `stembuild` to convert the VMDK into a stemcell.
+7. On Patch Tuesday, run Windows Updates on the base image, then repeat at #3.
 
 ### About Windows Updates and Producing New Stemcells
 
@@ -58,6 +37,7 @@ You will need:
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ or any 1600.x requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v0.0.24.0 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
+* [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases)
 
 # Stemcell Versions
 
@@ -178,22 +158,57 @@ XXX
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
-## Step 2: Download BOSH PowerShell modules
+## Step 2: Install Windows Updates
+Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). 
 
+## Step 3: Clone the VM. 
+We recommend to clone the VM that has all the Windows updates installed. Please save the original VM so that you can run updates on it in the future. 
+
+## Step 4: Install CF binaries and other required software
+
+### 4.0 Note for "Meltdown" Security Patch
+
+Until Windows 2012 R2 update channels contain a Meltdown patch, after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
+
+**NOTE** 
+* See Microsoft's Known Issues pertaining to [KB4056898](https://support.microsoft.com/en-gb/help/4056898) prior to installing the patch.
+* **Please** follow Microsoft's instructions for **enabling** and **testing** the protections provided by the patch [here](https://support.microsoft.com/en-gb/help/4072698/windows-server-guidance-to-protect-against-the-speculative-execution]).
+
+`.msu` patchfiles can be applied by running from the command line, e.g.,
+
+```
+wusa.exe C:\patch-file.msu
+```
+
+This patch also requires a reboot to complete.
+
+Windows Server version 1709 should receive this update automatically by running Windows Updates
+
+For both 2012R2 and 1709, make sure the following registry keys are set to enable meltdown mitigation:
+
+```
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverride /t REG_DWORD /d 0 /f
+
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverrideMask /t REG_DWORD /d 3 /f
+
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization" /v MinVmVersionForCpuBasedMitigations /t REG_SZ /d "1.0" /f
+
+REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca5fe-87d3-4b96-b7fb-a231484277cc /t REG_DWORD /d 0
+
+```
+### 4.1 Download and Install the BOSH PS Modules
 Download the **bosh-psmodules.zip** for your target stemcell version [here](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases).
 
 For building these packages from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
-## Step 3: Install BOSH PowerShell Modules
-
-- Transfer the `bosh-psmodules.zip` from Step 2 to your Windows VM
+- Transfer the `bosh-psmodules.zip` to your Windows VM
 - **For Windows Server version 1709**: you may want to use folder sharing to move the BOSH PSModules to your VM.
 - If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
 - Start "Powershell" in the Windows VM and run `Unblock-File <path-to-bosh-psmodules.zip>` where `<path-to-bosh-psmodules.zip>` is the full path to the location you put the **bosh-psmodules.zip** file in your Windows VM.
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
 - **For Windows Server version 1709**: you can use `Expand-Archive` in PowerShell
 
-## Note For Remaining Steps
+### 4.2 Note For Remaining Steps
 
 Depending on the ISO you use, you may need to run the PowerShell commands in this guide by specifying an explicit execution policy, like this:
 
@@ -202,7 +217,7 @@ Depending on the ISO you use, you may need to run the PowerShell commands in thi
 where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures`.
 
 
-## Step 4: Install Cloud Foundry Diego Cell requirements
+### 4.3 Install Cloud Foundry Diego Cell requirements
 
 This step installs the Windows features necessary for the most common operation on Cloud Foundry (e.g. .NET Framework), as well as disabling services by default that could present security risks.
 
@@ -210,7 +225,7 @@ This step installs the Windows features necessary for the most common operation 
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
 - Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
-## Step 5: Download and Install the BOSH Agent
+### 4.4 Download and Install the BOSH Agent
 
 The BOSH Agent is the core component used to communicate with the BOSH director to manage the VM. It is managed by a Windows Service.
 
@@ -222,7 +237,7 @@ The BOSH Agent is the core component used to communicate with the BOSH director 
 
 For building the BOSH Agent from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
-### Optional: Install OpenSSH
+### 4.5 Install OpenSSH
 
 The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH dependency is installed on the Windows VM and later configured during deploy time. This enables an operator to enter into a CMD or PowerShell session on the VM as a user with administrator privileges.
 
@@ -233,11 +248,7 @@ The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH d
 
 In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
 
-## Step 6: Windows Update
-
-After installing the features above, run Windows Update to make sure that any fixes that apply to those features are applied to the Windows VM.
-
-## Step 7: Optimize and Compress the Disk
+### 4.6 Optimize and Compress the Disk
 
 Windows Server stemcells can often be quite large, sometimes greater than the 10GB upload limit imposed by default in a BOSH director (they're also rather unwieldy to manage).
 
@@ -248,7 +259,7 @@ In order to reduce the stemcell size so you don't have to change this limit (thr
   - `Optimize-Disk` - Runs `dism` to clear unnecessary files.
   - `Compress-Disk` - Defragments and "zeroes out" the disk.
 
-## Step 8: Sysprep and Applying Security Policies
+## Step 5: Sysprep and Applying Security Policies
 
 **NOTE** Security Policies currently only supported for Windows Server 2012 R2
 
@@ -295,7 +306,7 @@ To do this, use the `-SkipLGPO` flag when invoking the `Invoke-Sysprep` command.
 The security policies that ship with the stemcell packages are tested with Cloud Foundry. Using your own policies, while possible, may interfere with the operation of Cloud Foundry components.
 
 
-## Step 9: Export the VM's VMDK file
+## Step 6: Export the VM's VMDK file
 
 Find the .VMDK file associated with the VM you just powered off in Step 7.
 
@@ -313,7 +324,7 @@ Find the .VMDK file associated with the VM you just powered off in Step 7.
 - Locate the VMDK for the VM you created and take note of its location.
 
 
-## Step 10: Convert the VMDK to a BOSH Stemcell
+## Step 7: Convert the VMDK to a BOSH Stemcell
 
 This final step typically takes about 10-20 minutes to complete.
 
@@ -334,8 +345,10 @@ Make sure you specify the version of the packages you downloaded in the `-versio
 
 `stembuild` requires `ovftool` to be in your system's PATH. It invokes `ovftool` to convert the disk image to the appropriate stemcell format and apply the proper configuration.
 
-The stemcell is ready for use.
+The stemcell is ready for use in conjunction with your bosh deployment. 
 
+## Step 8: Monthly Patch Tuesday Updates
+On Patch Tuesday, run Windows Updates on the base image, then repeat steps 3 through 7.
 
 # Known Issues
 
