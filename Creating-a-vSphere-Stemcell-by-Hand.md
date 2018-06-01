@@ -311,7 +311,7 @@ The security policies that ship with the stemcell packages are tested with Cloud
 
 ## Step 6: Export the VM's VMDK file
 
-Find the .VMDK file associated with the VM you just powered off in Step 7.
+Find the .VMDK file associated with the VM you just powered off in Step 5.
 
 ### vCenter
 
