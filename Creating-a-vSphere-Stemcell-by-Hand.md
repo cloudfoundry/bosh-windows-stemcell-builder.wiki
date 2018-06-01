@@ -166,7 +166,7 @@ XXX
 ## Step 2: Install Windows Updates
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). 
 
-### 2.0 Note for "Meltdown" Security Patch
+### Note for "Meltdown" Security Patch
 
 Until Windows 2012 R2 update channels contain a Meltdown patch, after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
 
