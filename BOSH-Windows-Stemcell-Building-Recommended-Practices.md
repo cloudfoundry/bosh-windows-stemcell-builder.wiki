@@ -1,8 +1,8 @@
 This page will document some of the recommended best practices regarding the BOSH Windows Stemcells
 
 
-## Reference Architecture
+### Reference Architecture
 
-## Storing Windows Stemcells
+### Storing Windows Stemcells
 
-## Anti-Virus Agent Guidance
+### Anti-Virus Agent Guidance
