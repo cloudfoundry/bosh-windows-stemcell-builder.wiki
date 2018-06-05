@@ -206,8 +206,9 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\QualityCompat /f /v cadca
 
 ## Step 3: Clone the VM
 We recommend to clone the VM that has all the Windows updates installed. Please save the original VM so that you can run updates on it in the future. 
+
 For vSphere 
-- you can right+click the current Windows VM
+- In vCenter, you can right+click the current Windows VM
 - Select a Clone to Virtual Machine 
 - Post that you can create the Virtual Machine that can be used to create a stemcell for the next Patch Tuesday Monthly Updates. 
 
