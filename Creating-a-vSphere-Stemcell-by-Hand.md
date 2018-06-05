@@ -166,6 +166,13 @@ XXX
 ## Step 2: Install Windows Updates
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). 
 
+To run Windows Updates for 1709 - 
+- Please run the **SConfig** utility
+- This will provide 1-15 options, select number 6: Download and Install Updates
+- Select A for All updates between (A)ll updates or (R)ecommended updates only
+- For the "Select an option", select (A)ll updates
+- Reboots might be required during the process of Installing Updates. 
+  
 ### Note for "Meltdown" Security Patch
 
 Until Windows 2012 R2 update channels contain a Meltdown patch, after applying all available updates you will need to manually download and apply patch "2018-01 Security Only Quality Update for Windows Server 2012 R2 for x64-based Systems (KB4056898)" Microsoft, which can be downloaded [here](http://www.catalog.update.microsoft.com/Search.aspx?q=KB4056898). 
