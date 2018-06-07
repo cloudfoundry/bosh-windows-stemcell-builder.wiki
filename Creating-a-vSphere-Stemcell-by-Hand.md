@@ -240,7 +240,6 @@ This step installs the Windows features necessary for the most common operation 
 
 - On your Windows VM, start `PowerShell`, and run `Install-CFFeatures`. The machine will restart automatically.
 - Apply the recommended ingress and service configuration by running `Protect-CFCell`.
-- Ensure sure you have the proper .NET Framework version(s) installed for your needs by following [this guide](manual-stemcell-dotnet-version-guide).
 
 ### 4.4 Download and Install the BOSH Agent
 
