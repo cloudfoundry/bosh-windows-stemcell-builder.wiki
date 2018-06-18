@@ -366,13 +366,17 @@ On Patch Tuesday, run Windows Updates on the base image, then repeat steps 3 thr
 
 # Troubleshooting
 
-1. **Garden-Windows logs suggest Windows features not installed**
-In case you see the below error in your garden-windows job while deploying Windows 2012R2 or 1709, ```Missing required Windows Features: Web-Webserver, Web-WebSockets, AS-Web-Support, AS-NET-Framework, 
-Web-WHC, Web-ASP.  Please use the most recent stemcell.```
+* **Garden-Windows logs suggest Windows features not installed**
+
+In case you see the below error in your garden-windows job while deploying Windows 2012R2 or 1709, 
+```
+Missing required Windows Features: Web-Webserver, Web-WebSockets, AS-Web-Support, AS-NET-Framework, Web-WHC, Web-ASP.  Please use the most recent stemcell.
+```
 
 Please run the below steps on Powershell on your Windows VM to verify whether `Install-CFFeatures` ran successfully or not.
 - For Windows 2012R2
-```Get-WindowsFeature "Web-Webserver" | Where InstallState -Eq "Installed"
+```
+Get-WindowsFeature "Web-Webserver" | Where InstallState -Eq "Installed"
 Get-WindowsFeature "Web-WebSockets"  | Where InstallState -Eq "Installed"
 Get-WindowsFeature "AS-Web-Support"  | Where InstallState -Eq "Installed"
 Get-WindowsFeature "AS-NET-Framework"  | Where InstallState -Eq "Installed"
@@ -381,5 +385,7 @@ Get-WindowsFeature "Web-ASP"  | Where InstallState -Eq "Installed"
 ```
 
 - For Windows 1709, 
-```Get-WindowsFeature "Containers" | Where InstallState -Eq "Installed"
-Get-WindowsFeature "Windows-Defender-Features" | Where InstallState -Eq "Removed"```
+```
+Get-WindowsFeature "Containers" | Where InstallState -Eq "Installed"
+Get-WindowsFeature "Windows-Defender-Features" | Where InstallState -Eq "Removed"
+```
