@@ -366,7 +366,7 @@ On Patch Tuesday, run Windows Updates on the base image, then repeat steps 3 thr
 
 # Troubleshooting
 
-* **Garden-Windows logs suggest Windows features not installed**
+### **Garden-Windows logs suggest Windows features not installed**
 
 In case you see the below error in your garden-windows job while deploying Windows 2012R2 or 1709, 
 ```
