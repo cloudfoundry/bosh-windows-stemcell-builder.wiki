@@ -81,8 +81,8 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
         - Click "Browse" and select the ISO you uploaded to your datastore
         - For "Virtual Device Node", select "IDE."
 XXX
-    - **For Windows Server version 1709: Use hardware version 11 (ESXi 6.0 and later)
-    - **For Windows Server 2012 R2: Use hardware version 10 (ESXi 5.5 and later)
+    - **For Windows Server version 1709**: Use hardware version 11 (ESXi 6.0 and later)
+    - **For Windows Server 2012 R2**: Use hardware version 10 (ESXi 5.5 and later)
 1. Install Windows Server.
     - After creating VM, click "Power On" in the "Actions" tab for your VM.
     - **For Windows Server version 1709**: Select Windows Server Standard
@@ -112,7 +112,7 @@ XXX
       - Click "Advanced options"
       - Uncheck the box "Split into multiple files."
       - Click "Apply"
-    - **For Windows Server version 1709**: Use hardware version 10
+    - **For Windows Server version 1709**: Use hardware version 11
       - In Camera:
         - Click "Remove Camera"
       - In Compatibility:
