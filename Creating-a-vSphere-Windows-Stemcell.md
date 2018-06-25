@@ -12,7 +12,7 @@ with Cloud Foundry.
 ## Quick overview
 
 1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
-2. Install Windows Updates (8+ hours)
+2. Install Windows Updates
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
 4. Install CF binaries and other required software
 5. Sysprep the VM and Applying Security Policies
@@ -164,7 +164,7 @@ XXX
     - Restart the VM as required to finish the install.
 
 ## Step 2: Install Windows Updates
-Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). 
+Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). For 2012R2, installing Windows Updates could take a long time (8+ hours)
 
 To run Windows Updates for 1709 - 
 - Please run the **SConfig** utility
