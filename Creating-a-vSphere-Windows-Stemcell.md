@@ -34,7 +34,7 @@ Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of t
 
 ## Known Issues
 
-- Disks should be created at a large size until BOSH Windows supports ephemeral/persistent disks. We recommend 128GB or greater.
+- Disks should be created at a large size until BOSH Windows supports ephemeral disks. We recommend 128GB or greater.
 - There is a known issue using special characters in the password during the sysrep step 5. We recommend only using the "!" as a special character until this issue is resolved.
 
 # Dependencies
