@@ -63,12 +63,12 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
 
 ### Setup in vCenter:
 
-1. Upload the Windows ISO to your datastore.
+* Upload the Windows ISO to your datastore.
     - Click "Storage" in the front vCenter menu.
     - Choose a datastore and click on (or create) the directory where you want the ISO.
     - Click "Upload a file to datastore" (harddisk icon with green plus), and upload ISO. 
       - You may need to install the vSphere client web plugin to upload through your browser, or `scp` the file directly to the datastore server. Please see VMware documentation for more help.
-1. Create and customize a new virtual machine.
+* Create and customize a new virtual machine.
     - If you are using an existing template, select the creation type "Deploy from template" and select a template.
     - In "Select compatibility," ensure that you choose "ESXi 6.0 and later" if it's 1709, and "ESXi 5.5 and later" if it's 2012R2.
     - For "Guest OS Family," select "Windows."
@@ -83,13 +83,13 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
 XXX
     - **For Windows Server version 1709**: Use hardware version 11 (ESXi 6.0 and later)
     - **For Windows Server 2012 R2**: Use hardware version 10 (ESXi 5.5 and later)
-1. Install Windows Server.
+* Install Windows Server.
     - After creating VM, click "Power On" in the "Actions" tab for your VM.
     - **For Windows Server version 1709**: Select Windows Server Standard
     - **For Windows Server 2012 R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
-1. Install VMware Tools.
+* Install VMware Tools.
     - In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
