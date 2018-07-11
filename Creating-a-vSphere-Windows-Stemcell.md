@@ -96,12 +96,12 @@ XXX
     - Restart the VM as required to finish the install.
 
 ### Setup in VMware Fusion:
-1. Create the virtual machine.
+* Create the virtual machine.
     - File => New
     - Select the Installation Method: Create a custom virtual machine
     - Choose Operating System: Microsoft Windows => `Windows Server 2012`, or `Windows Server 2016` (for v1709)
     - Choose a Virtual Disk: Create a new virtual disk.
-1. Customize the VM.
+* Customize the VM.
     - Select "Customize Settings." Save the VM before continuing and pick a name for your reference.
     - A "Settings" window will pop up for your new VM
     - In CD/DVD:
@@ -119,13 +119,13 @@ XXX
         - Click "Advanced options"
         - From "Use Hardware Version", select 10
         - Click "Apply"
-1. Install Windows Server.
+* Install Windows Server.
     - Start the VM.
     - **For Windows Server version 1709**: Select Windows Server Standard
     - **For Windows2012R2**: Select Server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
-1. Install VMware Tools.
+* Install VMware Tools.
     - Install VMware Tools by navigating in the menu bar to "Virtual Machine" => "Install VMWare Tools"
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
@@ -133,12 +133,12 @@ XXX
 
 ### Setup in VMware Workstation (requires v12 Pro or later):
 
-1. Create the virtual machine.
+* Create the virtual machine.
     - Custom Advanced
     - **For Windows Server 2012 R2**: Select Worksation 9.x Compatibility
     - **For Windows Server version 1709**: Select Workstation 10.x Compatibility
     - Select "I will install operating system later"
-1. Customize the VM.
+* Customize the VM.
     - **For Windows Server 2012 R2**: Select the Windows version 2012
     - **For Windows Server version 1709**: Select the Windows version 2016
     - Choose a name for the image.
@@ -151,13 +151,13 @@ XXX
     - Select "Customize Hardware" and do the following:
       - Select new CD/DVD.
       - Select "Use ISO Image file" and browse for the correct ISO.
-1. Install Windows Server.
+* Install Windows Server.
     - Start the VM.
     - **For Windows Server version 1709**: Select Windows Server Standard
     - **For Windows Server 2012 R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
-1. Install VMware Tools.
+* Install VMware Tools.
     - After the VM has started successfully, right-click the machine name in Workstation and click Install VMware Tools.
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
