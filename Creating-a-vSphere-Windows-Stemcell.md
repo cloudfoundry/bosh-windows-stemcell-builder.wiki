@@ -358,8 +358,11 @@ This final step typically takes about 10-20 minutes to complete.
 ```
 stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version <YOUR_VERSION_HERE> -os <YOUR_OS>
 ```
+Regarding the `version`, make sure to specify the version that maps to the [stemcell release version](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases). 
 
-Make sure you specify the version of the packages you downloaded in the `-version` flag. For example, if you downloaded the `1200.7` release, then specify that in the option.
+For example
+- If you downloaded bits from the `1200.7` release, then specify that in the option.
+- If you downloaded bits from the `1709.10` release, then specify that in then option. 
 
 **For Windows Server version 1709**: you must specify `2016` for the os.
 
