@@ -41,7 +41,7 @@ Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of t
 
 You will need:
 
-* Windows Server 2012 R2 ISO, or Windows Server version 1709, from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
+* Windows Server 2012 R2 ISO, or Windows Server version 1709 (not Windows 2016), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * Access to a vSphere account, VMware Workstation, or VMware Fusion. 
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ requires stembuild version 0.13+
@@ -162,6 +162,11 @@ XXX
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
+
+For 1709 Stemcell, please run the below command to verify whether the OS version on Powershell is correct or not. 
+```Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory```
+
+The output should include `Version: 10.0.16299`
 
 ## Step 2: Install Windows Updates
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). For 2012R2, installing Windows Updates could take a long time (8+ hours)
