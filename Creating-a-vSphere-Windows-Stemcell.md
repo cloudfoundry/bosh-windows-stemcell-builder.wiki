@@ -163,12 +163,15 @@ XXX
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
-For 1709 Stemcell, please run the below command to verify whether the OS version on Powershell is correct or not. 
-```Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory```
+
 
 The output should include `Version: 10.0.16299`
 
 ## Step 2: Install Windows Updates
+
+### Note: For 1709 ISO, before you proceed, please run the below command to verify whether the OS version on Powershell is correct or not. 
+```Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory```
+
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). For 2012R2, installing Windows Updates could take a long time (8+ hours)
 
 To run Windows Updates for 1709 - 
