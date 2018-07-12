@@ -225,6 +225,8 @@ For vSphere
 
 ### 4.1 Download and Install the BOSH PS Modules
 
+Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target stemcell versions (1709.* or 1200.*)
+
 For building the BOSH PS Modules from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
 - Transfer the `bosh-psmodules.zip` to your Windows VM
