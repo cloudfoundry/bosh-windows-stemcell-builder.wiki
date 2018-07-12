@@ -47,7 +47,7 @@ You will need:
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ requires stembuild version 0.13+
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v0.0.24.0 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/0.0.24.0)
-* Download [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target versions
+* Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target stemcell versions (1709.* or 1200.*)
 
 # Stemcell Build Steps
 
@@ -163,14 +163,15 @@ XXX
     - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
-
-
-The output should include `Version: 10.0.16299`
-
 ## Step 2: Install Windows Updates
  
 **Note**: For 1709 ISO, before you proceed, please run the below command to verify whether the OS version on Powershell is correct or not. 
-```Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory```
+```
+Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory
+```
+
+The output should include `Version: 10.0.16299`
+
 
 Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). For 2012R2, installing Windows Updates could take a long time (8+ hours)
 
