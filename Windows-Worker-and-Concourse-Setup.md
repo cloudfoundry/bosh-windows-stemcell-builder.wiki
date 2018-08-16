@@ -22,7 +22,7 @@ Run [stemcell_builder_setup.ps1](https://github.com/cloudfoundry-incubator/bosh-
 1. [VMware Workstation 12.5 Pro](http://store.vmware.com/store/vmware/home): A free trial is [available](http://www.vmware.com/se/products/workstation/workstation-evaluation.html), but will expire in 30 days
 
 #### Concourse specific
-1. [concourse_windows_amd64.exe](http://concourse.ci/downloads.html)
+1. [concourse_windows_amd64.exe](http://concourse.ci/download.html)
 1. [WinSW v2.x.x](https://github.com/kohsuke/winsw): [Download](http://repo.jenkins-ci.org/releases/com/sun/winsw/winsw/2.1.0/)
 
 ## Installation
