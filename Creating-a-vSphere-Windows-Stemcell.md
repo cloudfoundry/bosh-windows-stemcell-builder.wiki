@@ -410,3 +410,8 @@ Get-WindowsFeature "Web-ASP"  | Where InstallState -Eq "Installed"
 Get-WindowsFeature "Containers" | Where InstallState -Eq "Installed"
 Get-WindowsFeature "Windows-Defender-Features" | Where InstallState -Eq "Removed"
 ```
+- For Windows 1803, 
+```
+Get-WindowsFeature "Containers" | Where InstallState -Eq "Installed"
+Get-WindowsFeature "Windows-Defender-Features" | Where InstallState -Eq "Removed"
+```
