@@ -45,7 +45,7 @@ You will need:
 * Windows Server 2012 R2 ISO, Windows Server version 1709 or Windows Server, version 1803 (not Windows 2016), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * Access to a vSphere account, VMware Workstation, or VMware Fusion. 
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
-* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ requires stembuild version 0.13+
+* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v7.7.2.0p1 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/v7.7.2.0p1-Beta)
 * Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target stemcell versions (1709.* or 1200.*)
