@@ -34,7 +34,8 @@ Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of t
 
 ## Known Issues
 
-- Disks should be created at a large size until BOSH Windows supports ephemeral disks. We recommend 128GB or greater.
+- Windows2012R2 based stemcells do not support ephemeral disk. We recommend 128GB or greater for the root disk. 
+- **Windows Server 1709.13+** stemcells now support ephemeral disks. We recommend 40GB or greater for the root disk. 
 - There is a known issue using special characters in the password during the sysrep step 5. We recommend only using the "!" as a special character until this issue is resolved.
 
 # Dependencies
@@ -55,9 +56,14 @@ You will need:
 
 These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
 
-### Disk Size to 128GB+
+### Disk Size for 1709-based Stemcells
 
-Currently, BOSH Windows does not yet support ephemeral and persistent disks. Without this feature, Windows VMs on vSphere are created reflecting the size of the original virtual disk used to build the stemcell, regardless of what is specified in the deployment manifest.
+We have rolled out ephemeral disk support for 1709.13 and greater versioned stemcells. This allows you to use ephemeral disks for your applications. This also allows you to set your root disk size to 40GB. For the previous versions of 1709 stemcells, please continue to follow the guidance of a minimum root disk of 128GB. 
+
+### Disk Size to 128GB+ for 2012R2 stemcells
+
+Currently, Windows 2012R2 based stemcells do not yet support ephemeral and persistent disks. Without this feature, Windows VMs on vSphere are created reflecting the size of the original virtual disk used to build the stemcell, regardless of what is specified in the deployment manifest.
+
 
 To ensure you don't run into disk size problems especially on Cloud Foundry (as the VM disks cannot be resized on vSphere without this support), **_set your VM disk size to 128GB or greater._**
 
