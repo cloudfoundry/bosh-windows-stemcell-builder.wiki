@@ -1,8 +1,8 @@
 # Introduction
 
-These instructions describe how to build a BOSH stemcell based on Windows Server 2012 R2 or Windows Server version 1709 (Server Core). BOSH currently does not support any other Windows versions.
+These instructions describe how to build a BOSH stemcell based on Windows Server 2012 R2, Windows Server version 1709 (Server Core) or Windows Server, version 1803. BOSH currently does not support any other Windows versions.
 
-Note that Windows Server version 1709 is a variant of Windows Server 2016. [This page](https://docs.microsoft.com/en-us/windows-server/get-started/get-started-with-1709) can help describe the difference. Often in this guide you will see options referring to Windows Server 2016. This is typically because some of the software in this guide doesn't yet make a distinction, so for the purposes of this guide, 1709 can use settings labeled 2016.
+Note that Windows Server version 1709 and Windows Server version 1803 are variants of Windows Server 2016. [This page](https://docs.microsoft.com/en-us/windows-server/get-started/get-started-with-1709) and this [page](https://docs.microsoft.com/en-us/windows/whats-new/whats-new-windows-10-version-1803) can help describe the difference. Often in this guide you will see options referring to Windows Server 2016. This is typically because some of the software in this guide doesn't yet make a distinction, so for the purposes of this guide, 1709 and 1803 can use settings labeled 2016.
 
 In order to create a vSphere stemcell by hand, you must first begin with an ISO or other VM image.
 This document describes using VMware Workstation, VMware Fusion, and vCenter to install the BOSH
@@ -11,7 +11,7 @@ with Cloud Foundry.
 
 ## Quick overview
 
-1. Start from a Windows ISO in your environment of choice. _Set disk size to 128GB+._
+1. Start from a Windows ISO in your environment of choice. 
 2. Install Windows Updates
 3. **Clone** the VM. (Save the original VM to run on updates in the future.)
 4. Install CF binaries and other required software
@@ -30,7 +30,7 @@ You can determine if your image needs updates by creating a VM with the image an
 
 ## Stemcell Versions
 
-Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step 7 that packages the stemcell.
+Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1709.13. Take note of the version you want to build, as it will be needed to download the proper packages and in the final `stembuild` step 7 that packages the stemcell.
 
 ## Known Issues
 
@@ -42,7 +42,7 @@ Stemcells are versioned with a `MAJOR.MINOR` format, e.g. 1200.8. Take note of t
 
 You will need:
 
-* Windows Server 2012 R2 ISO, or Windows Server version 1709 (not Windows 2016), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
+* Windows Server 2012 R2 ISO, Windows Server version 1709 or Windows Server, version 1803 (not Windows 2016), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * Access to a vSphere account, VMware Workstation, or VMware Fusion. 
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
 * [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) **Note:** Stemcell builder version 1200.10+ requires stembuild version 0.13+
@@ -56,9 +56,9 @@ You will need:
 
 These are instructions for installing windows from a Windows installation disk ISO (either a volume licensed copy or a retail copy from MSDN). We recommend maintaining a separate, updated Windows VM based on this ISO to serve as the basis for the installation steps below. This way, you may apply Windows Updates and create new stemcells without having to reinstall all updates from scratch.
 
-### Disk Size for 1709-based Stemcells
+### Disk Size for 1709-based and 1803-based Stemcells
 
-We have rolled out ephemeral disk support for 1709.13 and greater versioned stemcells. This allows you to use ephemeral disks for your applications. This also allows you to set your root disk size to 40GB. For the previous versions of 1709 stemcells, please continue to follow the guidance of a minimum root disk of 128GB. 
+We have rolled out ephemeral disk support for 1709.13+ and 1803.2+ stemcells. This allows you to use ephemeral disks for your applications. This also allows you to set your root disk size to 40GB. For the previous versions of 1709 and 1803 stemcells, please continue to follow the guidance of a minimum root disk of 128GB. 
 
 ### Disk Size to 128GB+ for 2012R2 stemcells
 
@@ -78,34 +78,34 @@ To ensure you don't run into disk size problems especially on Cloud Foundry (as 
     - If you are using an existing template, select the creation type "Deploy from template" and select a template.
     - In "Select compatibility," ensure that you choose "ESXi 6.0 and later" if it's 1709, and "ESXi 5.5 and later" if it's 2012R2.
     - For "Guest OS Family," select "Windows."
-    - For "Guest OS version," select "Microsoft Windows Server 2012" or "Windows Server 2016" (for 1709)
+    - For "Guest OS version," select "Microsoft Windows Server 2012" or "Windows Server 2016" (for 1709/1803)
     - In "Customize hardware":
-      - Under New Hard disk, _ensure it has a size of 128GB or greater._
+      - Under New Hard disk, 
       - Under "New CD\\DVD Drive":
         - Select "Datastore ISO File"
         - Expand the menu and select "Connect At Power On"
         - Click "Browse" and select the ISO you uploaded to your datastore
         - For "Virtual Device Node", select "IDE."
 XXX
-    - **For Windows Server version 1709**: Use hardware version 11 (ESXi 6.0 and later)
+    - **For Windows Server version 1709/1803**: Use hardware version 11 (ESXi 6.0 and later)
     - **For Windows Server 2012 R2**: Use hardware version 10 (ESXi 5.5 and later)
 * Install Windows Server.
     - After creating VM, click "Power On" in the "Actions" tab for your VM.
-    - **For Windows Server version 1709**: Select Windows Server Standard
+    - **For Windows Server version 1709/1803**: Select Windows Server Standard
     - **For Windows Server 2012 R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 * Install VMware Tools.
     - In the vCenter web client, pick "Install VMware Tools" in the VM "Summary". tab.
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
-    - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows Server version 1709/1803**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ### Setup in VMware Fusion:
 * Create the virtual machine.
     - File => New
     - Select the Installation Method: Create a custom virtual machine
-    - Choose Operating System: Microsoft Windows => `Windows Server 2012`, or `Windows Server 2016` (for v1709)
+    - Choose Operating System: Microsoft Windows => `Windows Server 2012`, or `Windows Server 2016` (for v1709/1803)
     - Choose a Virtual Disk: Create a new virtual disk.
 * Customize the VM.
     - Select "Customize Settings." Save the VM before continuing and pick a name for your reference.
@@ -114,11 +114,10 @@ XXX
       - Check the box 'Connect CD/DVD Drive'
       - From "This drive is configured to use the following:", select "Choose a disc or disc image" and select your base ISO.
     - In Hard Disk:
-      - Set the Disk Size to 128GB+
       - Click "Advanced options"
       - Uncheck the box "Split into multiple files."
       - Click "Apply"
-    - **For Windows Server version 1709**: Use hardware version 11
+    - **For Windows Server version 1709/1803**: Use hardware version 11
       - In Camera:
         - Click "Remove Camera"
       - In Compatibility:
@@ -127,14 +126,14 @@ XXX
         - Click "Apply"
 * Install Windows Server.
     - Start the VM.
-    - **For Windows Server version 1709**: Select Windows Server Standard
+    - **For Windows Server version 1709/1803**: Select Windows Server Standard
     - **For Windows2012R2**: Select Server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 * Install VMware Tools.
     - Install VMware Tools by navigating in the menu bar to "Virtual Machine" => "Install VMWare Tools"
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
-    - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows Server version 1709/1803**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ### Setup in VMware Workstation (requires v12 Pro or later):
@@ -142,46 +141,46 @@ XXX
 * Create the virtual machine.
     - Custom Advanced
     - **For Windows Server 2012 R2**: Select Worksation 9.x Compatibility
-    - **For Windows Server version 1709**: Select Workstation 10.x Compatibility
+    - **For Windows Server version 1709/1803**: Select Workstation 10.x Compatibility
     - Select "I will install operating system later"
 * Customize the VM.
     - **For Windows Server 2012 R2**: Select the Windows version 2012
-    - **For Windows Server version 1709**: Select the Windows version 2016
+    - **For Windows Server version 1709/1803**: Select the Windows version 2016
     - Choose a name for the image.
     - Adjust the number of cores and amount of memory for this session. (This will not affect the BOSH-deployed VMs.)
     - Select NAT network type.
     - Select LSI logic SAS controller type.
     - Select SCSI disk type.
     - Create a new virtual disk.
-    - Specify a size of 128GB+ and to store the virtual disk as a single file.
     - Select "Customize Hardware" and do the following:
       - Select new CD/DVD.
       - Select "Use ISO Image file" and browse for the correct ISO.
 * Install Windows Server.
     - Start the VM.
-    - **For Windows Server version 1709**: Select Windows Server Standard
+    - **For Windows Server version 1709/1803**: Select Windows Server Standard
     - **For Windows Server 2012 R2**: Select server with GUI
     - Select "Custom installation."
     - Follow along the installation process, and enter a password for the Administrator user. **NOTE**: Upon BOSH deployment, the Administrator password will be randomized.
 * Install VMware Tools.
     - After the VM has started successfully, right-click the machine name in Workstation and click Install VMware Tools.
     - **For Windows Server 2012 R2**: the installer should pop up automatically.
-    - **For Windows Server version 1709**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
+    - **For Windows Server version 1709/1803**: Go to the D: drive and run `setup64.exe` **NOTE**: The setup VMWare Tool install window may appear behind the Command Prompt window
     - Restart the VM as required to finish the install.
 
 ## Step 2: Install Windows Updates
  
-**Note**: For 1709 ISO, before you proceed, please run the below command to verify whether the OS version on Powershell is correct or not. 
+**Note**: For 1709 and 1803 ISO, before you proceed, please run the below command to verify whether the OS version on Powershell is correct or not. 
 ```
 Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, ServicePackMajorVersion, OSArchitecture, CSName, WindowsDirectory
 ```
 
-The output should include `Version: 10.0.16299`
+The output for 1709 should include `Version: 10.0.16299`
+The output for 1803 should include `Version: 10.0.17134`
 
 
-Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2 or 1709). For 2012R2, installing Windows Updates could take a long time (8+ hours)
+Our recommendation is to install all Windows Updates on the corresponding Windows OS (2012R2,1709 or 1803). For 2012R2, installing Windows Updates could take a long time (8+ hours)
 
-To run Windows Updates for 1709 - 
+To run Windows Updates for 1709/1803 - 
 - Please run the **SConfig** utility
 - This will provide 1-15 options, select number 6: Download and Install Updates
 - Select A for All updates between (A)ll updates or (R)ecommended updates only
@@ -204,9 +203,9 @@ wusa.exe C:\patch-file.msu
 
 This patch also requires a reboot to complete.
 
-Windows Server version 1709 should receive this update automatically by running Windows Updates
+Windows Server version 1709/1803 should receive this update automatically by running Windows Updates
 
-For both 2012R2 and 1709, make sure the following registry keys are set to enable meltdown mitigation:
+For both 2012R2, 1709 and 1803, make sure the following registry keys are set to enable meltdown mitigation:
 
 ```
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverride /t REG_DWORD /d 0 /f
@@ -236,11 +235,11 @@ Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry
 For building the BOSH PS Modules from source, [see this guide](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/wiki/Building-Packages-From-Source).
 
 - Transfer the `bosh-psmodules.zip` to your Windows VM
-- **For Windows Server version 1709**: you may want to use folder sharing to move the BOSH PSModules to your VM.
+- **For Windows Server version 1709/1803**: you may want to use folder sharing to move the BOSH PSModules to your VM.
 - If you are running Workstation or Fusion, you can just drag and drop files into the VM window if you have installed VMware tools.
 - Start "Powershell" in the Windows VM and run `Unblock-File <path-to-bosh-psmodules.zip>` where `<path-to-bosh-psmodules.zip>` is the full path to the location you put the **bosh-psmodules.zip** file in your Windows VM.
 - Unzip the archive and copy the `BOSH.*` folders to `C:\Program Files\WindowsPowerShell\Modules`
-- **For Windows Server version 1709**: you can use `Expand-Archive` in PowerShell
+- **For Windows Server version 1709/1803**: you can use `Expand-Archive` in PowerShell
 
 ### 4.2 Note For Remaining Steps
 
@@ -326,7 +325,7 @@ make sure to wrap the entire sysprep invocation in double quotes, for example:
 
 ### Regarding Security Policies
 
-While it is not recommended, it is possible to sysprep the image without applying the included security policies (v1079.0 and later only). As of version 1200.6, the included policies have been hardened against the [CIS MS-L1 security benchmark](https://www.cisecurity.org/cis-benchmarks/).
+While it is not recommended, it is possible to sysprep the image without applying the included security policies. As of version 1200.6, the included policies have been hardened against the [CIS MS-L1 security benchmark](https://www.cisecurity.org/cis-benchmarks/).
 
 Skipping these policies is typically acceptable for development setups or testing scenarios that don't require such security, or if you are using your own local policies.
 
@@ -374,6 +373,8 @@ For example
 - If you downloaded bits from the `1709.10` release, then specify that in then option. 
 
 **For Windows Server version 1709**: you must specify `2016` for the os.
+**For Windows Server version 1803**: you must specify `1803` for the os.
+
 
 `stembuild` will create the stemcell in the directory you execute it in.
 
@@ -388,7 +389,7 @@ On Patch Tuesday, run Windows Updates on the base image, then repeat steps 3 thr
 
 ### **Garden-Windows logs suggest Windows features not installed**
 
-In case you see the below error in your garden-windows job while deploying Windows 2012R2 or 1709, 
+In case you see the below error in your garden-windows job while deploying Windows 2012R2, 1709 or 1803, 
 ```
 Missing required Windows Features: Web-Webserver, Web-WebSockets, AS-Web-Support, AS-NET-Framework, Web-WHC, Web-ASP.  Please use the most recent stemcell.
 ```
