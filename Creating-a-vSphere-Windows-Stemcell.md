@@ -351,6 +351,7 @@ Find the .VMDK file associated with the VM you just powered off in Step 5.
 - The default directory for VM disk images is in `Documents` in your home directory. For example:
   - macOS: `~/Documents/Virtual Machines/vm-name.vmwarevm/Virtual Disk.vmdk`
   - Windows: `C:\Users\Administrator\Documents\Virtual Machines\vm-name.vmwarevm\Virtual Disk.vmdk`
+  - Linux: `~/vmware/vm-name/vm-name.vmdk`
 - Locate the VMDK for the VM you created and take note of its location.
 
 
