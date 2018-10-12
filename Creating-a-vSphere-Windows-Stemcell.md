@@ -289,6 +289,8 @@ In order to reduce the stemcell size so you don't have to change this limit (thr
   - `Optimize-Disk` - Runs `dism` to clear unnecessary files.
   - `Compress-Disk` - Defragments and "zeroes out" the disk.
 
+**NOTE** PowerShell processes running in a command window can be inadvertently paused by left clicking on the PowerShell window. This can be verified by observing the prompt to see if it is in the select mode. You can read more about it [here](https://medium.com/@harshg0910/click-to-pause-execution-in-windows-powershell-b451044501ac). If the PowerShell process appears to have stalled, please verify that the process hasn't inadvertently been paused.
+
 ## Step 5: Sysprep and Applying Security Policies
 
 **NOTE** Security Policies currently only supported for Windows Server 2012 R2
