@@ -152,6 +152,7 @@ XXX
     - Select LSI logic SAS controller type.
     - Select SCSI disk type.
     - Create a new virtual disk.
+    - Select "Store virtual disk as a single file."
     - Select "Customize Hardware" and do the following:
       - Select new CD/DVD.
       - Select "Use ISO Image file" and browse for the correct ISO.
