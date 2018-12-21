@@ -45,7 +45,7 @@ You will need:
 * Windows Server 2012 R2 ISO, Windows Server version 1709 or Windows Server, version 1803 (not Windows 2016), from MSDN or VLSC. (Note that you can use an evaluation copy for testing, but we do not recommend this for production, as the licensing expires.)
 * Access to a vSphere account, VMware Workstation, or VMware Fusion. 
 * [ovftool](https://www.vmware.com/support/developer/ovf/) Ensure the `ovftool` command is available from your command-line path on your workstation (not the Windows VM). On Windows desktop, it is installed by default in `C:\Program Files\VMware\VMware OVF Tool`.
-* [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases)
+* Download the latest [stembuild release](https://github.com/pivotal-cf-experimental/stembuild/releases)
 * [lgpo.exe](https://www.microsoft.com/en-us/download/details.aspx?id=55319) from the Microsoft Security Toolkit.
 * Download OpenSSH v7.7.2.0p1 from [OpenSSH-Win64](https://github.com/PowerShell/Win32-OpenSSH/releases/tag/v7.7.2.0p1-Beta)
 * Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target stemcell versions (1709.*, 1803.* or 1200.*)
@@ -362,21 +362,25 @@ Find the .VMDK file associated with the VM you just powered off in Step 5.
 
 This final step typically takes about 10-20 minutes to complete.
 
-- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility. **Note:** stemcell version 1200.10+ requires stembuild version 0.13+.
+**Note** We are introducing improvements to stembuild, and have created a new command for converting a VMDK into a Windows Stemcell. Refer to the [Usage](https://github.com/cloudfoundry-incubator/stembuild/blob/master/README.md) document of stembuild. 
+
+- Download the latest release of the [stembuild](https://github.com/pivotal-cf-experimental/stembuild/releases) utility. 
 - Place the `stembuild` executable in your path.
 - Make note of the path to the VMDK from step 6 and the version of the stemcell you're building.
 - Build the stemcell with the following command:
 
 ```
-stembuild -vmdk "~/Documents/My VMs/stemcell-base/Virtual Disk.vmdk" -version <YOUR_VERSION_HERE> -os <YOUR_OS>
+stembuild package -vmdk <path-to-vmdk> -stemcellVersion <stemcell stemcellVersion> -os <os stemcellVersion>```
 ```
-Regarding the `version`, make sure to specify the version that maps to the [stemcell release version](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases). 
+
+Regarding the `stemcellVersion`, make sure to specify the version that maps to the [stemcell release version](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases). 
 
 For example
 - If you downloaded bits from the `1200.7` release, then specify that in the option.
 - If you downloaded bits from the `1709.10` release, then specify that in then option. 
 
 **For Windows Server version 1709**: you must specify `2016` for the os.
+
 **For Windows Server version 1803**: you must specify `1803` for the os.
 
 
