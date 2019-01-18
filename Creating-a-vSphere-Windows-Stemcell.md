@@ -228,7 +228,7 @@ For vSphere
 - Post that you can create the Virtual Machine that can be used to create a stemcell for the next Patch Tuesday Monthly Updates. 
 
 ## Step 4: Install CF binaries and other required software
-
+ 
 ### 4.1 Download and Install the BOSH PS Modules
 
 Download latest [BOSH PS Modules and BOSH Agent](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases) for your target stemcell versions (1709.* or 1200.*)
@@ -250,6 +250,7 @@ Depending on the ISO you use, you may need to run the PowerShell commands in thi
 
 where `<cmdlet>` is the command you need to run. For example, `powershell -ExecutionPolicy Bypass -Command Install-CFFeatures`.
 
+#### **Note: For 2012R2, please ensure you have upgraded your Powershell version to 5 using the command `Upgrade-PSVersion**` 
 
 ### 4.3 Install Cloud Foundry Diego Cell requirements
 
@@ -278,6 +279,7 @@ The `bosh ssh` command can be used on BOSH-deployed Windows VMs if the OpenSSH d
 - Run the following PowerShell command `Install-SSHD -SSHZipFile 'C:\provision\OpenSSH-Win64.zip'`
 
 In order to actually use the `bosh ssh` command, there are additional steps you'll need to perform at deployment time. For details, please see [this GitHub repo](https://github.com/cloudfoundry-incubator/windows-utilities-release).
+
 
 ### 4.6 Optimize and Compress the Disk
 
