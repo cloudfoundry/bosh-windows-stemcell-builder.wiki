@@ -372,7 +372,7 @@ This final step typically takes about 10-20 minutes to complete.
 - Build the stemcell with the following command:
 
 ```
-stembuild package -vmdk <path-to-vmdk> -stemcellVersion <stemcell stemcellVersion> -os <os stemcellVersion>```
+stembuild package -vmdk <path-to-vmdk> -stemcell-version <stemcell stemcellVersion> -os <os stemcellVersion>```
 ```
 
 Regarding the `stemcellVersion`, make sure to specify the version that maps to the [stemcell release version](https://github.com/cloudfoundry-incubator/bosh-windows-stemcell-builder/releases). 
