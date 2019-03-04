@@ -142,20 +142,18 @@ XXX
     - Custom Advanced
     - **For Windows Server 2012 R2**: Select Worksation 9.x Compatibility
     - **For Windows Server version 1709/1803**: Select Workstation 10.x Compatibility
-    - Select "I will install operating system later"
+    - Select "Use ISO image" and browse for the correct ISO.
 * Customize the VM.
     - **For Windows Server 2012 R2**: Select the Windows version 2012
     - **For Windows Server version 1709/1803**: Select the Windows version 2016
     - Choose a name for the image.
+    - Select the BIOS Firmware Type
     - Adjust the number of cores and amount of memory for this session. (This will not affect the BOSH-deployed VMs.)
     - Select NAT network type.
     - Select LSI logic SAS controller type.
     - Select SCSI disk type.
     - Create a new virtual disk.
     - Select "Store virtual disk as a single file."
-    - Select "Customize Hardware" and do the following:
-      - Select new CD/DVD.
-      - Select "Use ISO Image file" and browse for the correct ISO.
 * Install Windows Server.
     - Start the VM.
     - **For Windows Server version 1709/1803**: Select Windows Server Standard
