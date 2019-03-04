@@ -24,7 +24,7 @@ with Cloud Foundry.
 
 This process starts with an operator creating a base Windows VM from a volume-licensed ISO and subsequently maintaining that base template with all Windows recommended security updates, but without the BOSH dependencies.
 
-This VM with security updates will serve as the base for all future stemcells, produced from clones of that base VM. This way, you can build new stemcells without having to run Windows Updates from scratch each time. You can also use a "snapshot" feature to maintain an updated Windows image that does not contain the BOSH dependencies.
+This VM with security updates will serve as the base for all future stemcells, produced from clones of that base VM. This way, you can build new stemcells without having to run Windows Updates from scratch each time.
 
 You can determine if your image needs updates by creating a VM with the image and going to control panel. If any critical or important updates are available we recommend installing updates, then rebuilding the stemcell _from a clone of that original VM_.
 
@@ -224,6 +224,8 @@ For vSphere
 - In vCenter, you can right+click the current Windows VM
 - Select a Clone to Virtual Machine 
 - Post that you can create the Virtual Machine that can be used to create a stemcell for the next Patch Tuesday Monthly Updates. 
+
+**Do not** create a snapshot of the VM, as this will break the stemcell created by stembuild later.
 
 ## Step 4: Install CF binaries and other required software
  
