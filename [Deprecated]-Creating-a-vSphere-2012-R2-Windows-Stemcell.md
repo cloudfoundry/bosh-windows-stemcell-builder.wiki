@@ -1,6 +1,8 @@
 # Introduction
 
-These instructions describe how to build a BOSH stemcell based on Windows Server 2012 R2. For building Windows Stemcells for any other versions, please refer to [Create a vSphere Windows Stemcell](https://bosh.io/docs/windows-stemcell-create) on bosh.io
+These instructions describe how to build a BOSH stemcell based on **Windows Server 2012 R2 only.** For building Windows Stemcells for any other versions, please refer to [Create a vSphere Windows Stemcell](https://bosh.io/docs/windows-stemcell-create) on bosh.io
+
+> Windows 2012R2 support is end-of-life. Please refer to [Create a vSphere Windows Stemcell](https://bosh.io/docs/windows-stemcell-create) on bosh.io for stemcell creation needs.
 
 In order to create a vSphere stemcell by hand, you must first begin with an ISO or other VM image.
 This document describes using VMware Workstation, VMware Fusion, and vCenter to install the BOSH
